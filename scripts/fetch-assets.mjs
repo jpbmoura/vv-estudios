@@ -18,7 +18,6 @@ const assets = {
   "fernanda.jpg": "200000095-870098700a/WhatsApp%20Image%202026-09-21%20at%2019.35.46.jpeg",
   "colby.jpg": "200000097-86be486be7/WhatsApp%20Image%202026-09-21%20at%2019.35.45%20%281%29.jpeg",
   "synergy.jpg": "200000099-b8bc3b8bc5/WhatsApp%20Image%202026-09-21%20at%2019.35.45.jpeg",
-  "lorena.jpg": "200000083-f2deaf2ded/WhatsApp%20Image%202026-09-21%20at%2016.30.18.jpeg",
 };
 
 await mkdir(OUT, { recursive: true });

@@ -30,6 +30,28 @@ export default function ConvidadosPage() {
         </FadeIn>
       </section>
 
+      {convidados.guests.length === 0 && (
+        <section className="border-t border-line bg-ink-2">
+          <div className="container-page py-24 md:py-36">
+            <FadeIn>
+              <Eyebrow>Próximo encontro</Eyebrow>
+            </FadeIn>
+            <RevealText as="h2" text="Em breve" className="mt-8 font-display text-display" />
+            <FadeIn className="mt-10 max-w-2xl">
+              <p className="text-lg leading-relaxed text-bone/80">
+                Estamos preparando o próximo convidado. Fale com a gente para saber das novidades em primeira mão.
+              </p>
+              <Button
+                href={whatsappLink("Olá! Quero saber sobre os próximos encontros com convidados.")}
+                className="mt-8"
+              >
+                Quero ser avisado
+              </Button>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
       {convidados.guests.map((guest) => (
         <section key={guest.name} className="border-t border-line bg-ink-2">
           <div className="container-page py-24 md:py-36">

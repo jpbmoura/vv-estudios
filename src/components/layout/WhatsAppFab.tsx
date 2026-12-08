@@ -8,7 +8,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale conosco no WhatsApp"
-      className="cola-in group fixed right-4 bottom-4 z-40 md:right-8 md:bottom-8"
+      className="whatsapp-fab cola-in group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 md:right-8 md:bottom-8"
       style={{ rotate: "-3deg", "--d": "0.9s" } as React.CSSProperties}
     >
       <span className="flex items-center gap-2.5 border-2 border-vinho bg-amarelo px-3.5 py-3 text-vinho shadow-[var(--shadow-dura)] transition-[transform,box-shadow] duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0_var(--color-vinho)]">

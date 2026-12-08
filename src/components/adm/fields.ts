@@ -1,6 +1,6 @@
 /** Campos do /adm (tema creme do DS, sem enfeites): canto de 2px, borda vinho, foco azul */
 export const inputClass =
-  "w-full rounded-[2px] border-2 border-vinho/40 bg-white/60 px-4 py-3 text-base text-texto placeholder:text-texto-suave/80 transition-colors duration-150 focus:border-azul focus:outline-none aria-[invalid=true]:border-erro";
+  "w-full rounded-[2px] border-2 border-vinho/40 bg-white/60 px-4 py-3 text-base text-texto placeholder:text-texto-suave/80 transition-colors duration-150 focus:border-azul focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco aria-[invalid=true]:border-erro";
 
 export const labelClass = "rotulo mb-2 block";
 

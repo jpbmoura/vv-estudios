@@ -44,12 +44,12 @@ export function MonthCalendar({ month, occurrences, className = "", hrefFor }: P
                 }`}
               >
                 <span
-                  className={`inline-block font-display text-2xl leading-none ${!inMonth ? "text-vinho/20" : past ? "text-vinho/45" : isToday ? "bg-amarelo px-1.5 py-0.5" : ""}`}
+                  className={`inline-block font-display text-2xl leading-none ${!inMonth ? "text-vinho/20" : past ? "text-texto-suave" : isToday ? "bg-amarelo px-1.5 py-0.5" : ""}`}
                 >
                   {Number(date.slice(8, 10))}
                 </span>
                 {items.length > 0 && (
-                  <ul className={`mt-3 space-y-2 ${past ? "opacity-45" : ""}`}>
+                  <ul className={`mt-3 space-y-2 ${past ? "text-texto-suave" : ""}`}>
                     {items.map((o) => {
                       const content = (
                         <>

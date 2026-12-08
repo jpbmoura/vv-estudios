@@ -17,7 +17,7 @@ export function EventList({ occurrences, now, className = "" }: { occurrences: O
         const dayPast = dayItems.every((o) => new Date(o.endsAt) < now);
         return (
           <FadeIn as="li" key={date} y={16} className="grid gap-6 py-10 md:grid-cols-12 md:gap-10 md:py-14">
-            <div className={`flex items-baseline gap-4 md:col-span-3 md:block ${dayPast ? "opacity-45" : ""}`}>
+            <div className={`flex items-baseline gap-4 md:col-span-3 md:block ${dayPast ? "text-texto-suave" : ""}`}>
               <span className="block font-display text-display-l">{date.slice(8, 10)}</span>
               <span className="rotulo md:mt-3 md:block">{formatDayWeekday(date)}</span>
             </div>
@@ -27,7 +27,7 @@ export function EventList({ occurrences, now, className = "" }: { occurrences: O
                 const past = new Date(o.endsAt) < now;
                 const isNext = o.key === nextKey;
                 return (
-                  <li key={o.key} className={`relative ${past || o.cancelled ? "opacity-45" : ""}`}>
+                  <li key={o.key} className={`relative ${past || o.cancelled ? "text-texto-suave" : ""}`}>
                     <div className="rotulo flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span className={o.cancelled ? "line-through" : ""}>{timeRange(o.startTime, o.endTime)}</span>
                       <span aria-hidden>·</span>

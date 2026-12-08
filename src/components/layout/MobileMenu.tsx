@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { site, whatsappLink, type NavItem } from "@/content/site";
 import { Recorte } from "../ui/Recorte";
 import { COLA, CORTE } from "../motion/ease";
@@ -10,6 +10,15 @@ import { COLA, CORTE } from "../motion/ease";
 /** Menu do celular: folha rosa cortada de cima para baixo, itens colados um a um. */
 export function MobileMenu({ nav, pathname, onClose }: { nav: NavItem[]; pathname: string; onClose: () => void }) {
   const reduce = useReducedMotion();
+  const navRef = useRef<HTMLElement>(null);
+
+  // Foco no primeiro item; o conteúdo atrás fica inerte (o botão Fechar, no header, segue acessível)
+  useEffect(() => {
+    navRef.current?.querySelector("a")?.focus();
+    const atras = document.querySelectorAll<HTMLElement>("main, footer, .whatsapp-fab");
+    atras.forEach((el) => (el.inert = true));
+    return () => atras.forEach((el) => (el.inert = false));
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -22,9 +31,8 @@ export function MobileMenu({ nav, pathname, onClose }: { nav: NavItem[]; pathnam
     <motion.div
       id="mobile-menu"
       role="dialog"
-      aria-modal="true"
       aria-label="Menu"
-      className="fixed inset-0 z-[45] flex flex-col overflow-hidden bg-rosa pt-24 text-vinho xl:hidden"
+      className="fixed inset-0 z-[45] flex flex-col overflow-hidden bg-rosa [--color-foco:var(--color-vinho)] pt-24 text-vinho xl:hidden"
       initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
       animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
       exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
@@ -34,7 +42,7 @@ export function MobileMenu({ nav, pathname, onClose }: { nav: NavItem[]; pathnam
       <span aria-hidden className="papel" />
       <Recorte nome="chute-polaina" tipo="adesivo" decorativo giro={8} sizes="160px" className="pointer-events-none absolute -right-6 bottom-20 w-32 opacity-90 sm:w-40" />
 
-      <nav aria-label="Menu" className="container-page relative flex-1 overflow-y-auto">
+      <nav ref={navRef} aria-label="Páginas" className="container-page relative flex-1 overflow-y-auto">
         <ul>
           {nav.map((item, i) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

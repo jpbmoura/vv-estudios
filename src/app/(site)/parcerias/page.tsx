@@ -9,7 +9,7 @@ import { Paragraphs } from "@/components/ui/Rich";
 import { Rotulo } from "@/components/ui/Rotulo";
 import { Titulo } from "@/components/ui/Titulo";
 import { parcerias } from "@/content/parcerias";
-import { mailtoLink, whatsappLink } from "@/content/site";
+import { whatsappLink } from "@/content/site";
 
 export const metadata: Metadata = {
   title: parcerias.title,
@@ -35,7 +35,7 @@ export default function ParceriasPage() {
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
             <FadeIn>
-              <Rotulo numero={1}>Nossos parceiros</Rotulo>
+              <Rotulo as="h2" numero={1}>Nossos parceiros</Rotulo>
             </FadeIn>
             <FadeIn delay={0.1} className="mt-6">
               <p className="max-w-[32ch] text-lead font-bold">{parcerias.convite}</p>
@@ -83,7 +83,7 @@ export default function ParceriasPage() {
               <Paragraphs items={parcerias.crescer.body} className="max-w-xl text-corpo" />
             </FadeIn>
             <FadeIn delay={0.25} className="mt-10">
-              <Button href={mailtoLink("Programa de parcerias")}>{parcerias.crescer.cta}</Button>
+              <Button href={whatsappLink("Olá! Quero conhecer o programa de parcerias do Vilela Vianna Estúdios.")}>{parcerias.crescer.cta}</Button>
             </FadeIn>
           </div>
           <Recorte

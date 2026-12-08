@@ -35,7 +35,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ff8ae6",
+  // creme: a barra do navegador emenda com o header
+  themeColor: "#e4ded3",
 };
 
 const jsonLd = {
@@ -43,7 +44,8 @@ const jsonLd = {
   "@type": ["EducationalOrganization", "PerformingArtsTheater"],
   name: site.name,
   url: site.url,
-  logo: `${site.url}/brand/logos/logo-escada-vinho.svg`,
+  // O Google só aceita logo em PNG/JPG nos dados estruturados
+  logo: `${site.url}/brand/logos/logo-escada-vinho.png`,
   image: `${site.url}/images/fachada.png`,
   email: site.email,
   telephone: "+55 41 98809-7186",

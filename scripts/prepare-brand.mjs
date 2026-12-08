@@ -2,7 +2,7 @@
 // Uso: node scripts/prepare-brand.mjs
 //
 // Os originais (VV-logos/ e VV-imagens-da-marca/) ficam fora do git: peça-os no Drive da marca.
-import { copyFile, mkdir, readdir } from "node:fs/promises";
+import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -36,10 +36,46 @@ for (const f of await readdir(`${SRC_LOGO}/SVG`)) {
   }
 }
 
+// Logo em PNG para os dados estruturados (o Google não aceita SVG ali)
+{
+  const info = await sharp(`${SRC_LOGO}/PNG/VV-logo-escada-vinho.png`)
+    .resize({ width: 600, withoutEnlargement: true })
+    .png({ compressionLevel: 9 })
+    .toFile(`${OUT}/logos/logo-escada-vinho.png`);
+  console.log(`logos/logo-escada-vinho.png ${info.width}x${info.height}`);
+}
+
 // 2. Favicons (convenção de arquivos do App Router)
 await copyFile(`${SRC_LOGO}/Favicon/VV-favicon-512.png`, "src/app/icon.png");
 await copyFile(`${SRC_LOGO}/Favicon/VV-favicon-180.png`, "src/app/apple-icon.png");
-console.log("icon.png, apple-icon.png");
+// favicon.ico (16 e 32px) para quem ainda pede /favicon.ico: ICO com PNGs embutidos (RGBA,
+// que é o que o Next aceita)
+{
+  const tamanhos = [16, 32];
+  const pngs = await Promise.all(
+    tamanhos.map((t) => sharp(`${SRC_LOGO}/Favicon/VV-favicon-32.png`).resize(t, t).ensureAlpha().png().toBuffer()),
+  );
+  const cabecalho = Buffer.alloc(6);
+  cabecalho.writeUInt16LE(0, 0);
+  cabecalho.writeUInt16LE(1, 2); // tipo: ícone
+  cabecalho.writeUInt16LE(pngs.length, 4);
+  let offset = 6 + 16 * pngs.length;
+  const entradas = pngs.map((png, i) => {
+    const e = Buffer.alloc(16);
+    e.writeUInt8(tamanhos[i], 0);
+    e.writeUInt8(tamanhos[i], 1);
+    e.writeUInt8(0, 2); // sem paleta
+    e.writeUInt8(0, 3);
+    e.writeUInt16LE(1, 4); // planos
+    e.writeUInt16LE(32, 6); // bits por pixel
+    e.writeUInt32LE(png.length, 8);
+    e.writeUInt32LE(offset, 12);
+    offset += png.length;
+    return e;
+  });
+  await writeFile("src/app/favicon.ico", Buffer.concat([cabecalho, ...entradas, ...pngs]));
+}
+console.log("icon.png, apple-icon.png, favicon.ico");
 
 // 3. Recortes, adesivos, fotos, fitas, texturas
 const groups = [

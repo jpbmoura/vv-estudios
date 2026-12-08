@@ -18,7 +18,7 @@ export function ParceirosFaixa() {
           ))}
         </ul>
         <Link href="/parcerias" className="rotulo link-sublinhado self-start md:self-auto">
-          Ver benefícios →
+          Ver benefícios <span aria-hidden>→</span>
         </Link>
       </FadeIn>
     </section>

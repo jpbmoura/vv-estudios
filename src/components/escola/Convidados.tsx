@@ -59,11 +59,11 @@ export function Convidados({ guests, cores = ["amarelo", "laranja"] }: { guests:
 
             <div className="md:col-span-6 md:col-start-7">
               <FadeIn>
-                <h3 className="rotulo">A programação</h3>
+                <h4 className="rotulo">A programação</h4>
                 <Paragraphs items={guest.program} className="mt-6 text-corpo" />
               </FadeIn>
               <FadeIn className="mt-14 border-t-2 border-vinho pt-14">
-                <h3 className="rotulo">Quem é {guest.name}</h3>
+                <h4 className="rotulo">Quem é {guest.name}</h4>
                 <Paragraphs items={guest.bio} className="mt-6 text-corpo" />
               </FadeIn>
             </div>

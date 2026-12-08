@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { NavItem } from "@/content/site";
 import { LogoMark } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
@@ -15,6 +15,11 @@ export function Header({ nav }: { nav: NavItem[] }) {
   const [rolou, setRolou] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const botaoRef = useRef<HTMLButtonElement>(null);
+  const fechar = () => {
+    setOpen(false);
+    botaoRef.current?.focus();
+  };
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -43,6 +48,7 @@ export function Header({ nav }: { nav: NavItem[] }) {
         className="fixed inset-x-0 top-0 z-50"
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
         transition={{ duration: 0.45, ease: EASE }}
+        onFocusCapture={() => setHidden(false)}
       >
         <div
           className={`border-b-2 transition-colors duration-300 ${
@@ -82,6 +88,7 @@ export function Header({ nav }: { nav: NavItem[] }) {
             </nav>
 
             <button
+              ref={botaoRef}
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
@@ -97,7 +104,7 @@ export function Header({ nav }: { nav: NavItem[] }) {
         </div>
       </motion.header>
 
-      <AnimatePresence>{open && <MobileMenu nav={nav} pathname={pathname} onClose={() => setOpen(false)} />}</AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu nav={nav} pathname={pathname} onClose={fechar} />}</AnimatePresence>
     </>
   );
 }

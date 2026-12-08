@@ -70,6 +70,8 @@
   html {
     background: var(--color-fundo);
     color-scheme: light;
+    /* âncoras e foco não ficam escondidos atrás do header fixo */
+    scroll-padding-top: 6rem;
   }
 
   /* Recortes sangram para fora dos blocos: corta só na horizontal, sem criar rolagem */

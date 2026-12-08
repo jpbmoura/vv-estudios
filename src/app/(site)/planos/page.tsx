@@ -46,7 +46,7 @@ export default function PlanosPage() {
           <Link href="/parcerias" className="group inline-block text-lead font-bold">
             {parcerias.avisoPlanos.pergunta}{" "}
             <span className="bg-amarelo px-1.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-              {parcerias.avisoPlanos.link} →
+              {parcerias.avisoPlanos.link} <span aria-hidden>→</span>
             </span>
           </Link>
         </FadeIn>

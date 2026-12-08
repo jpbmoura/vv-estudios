@@ -16,8 +16,7 @@ import { fotos } from "@/content/brand";
 import { contato } from "@/content/contato";
 import { home } from "@/content/home";
 import { whatsappLink } from "@/content/site";
-import type { Cor } from "@/content/theme";
-import { blocoClasses } from "@/content/theme";
+import { blocoClasses, corDaRota } from "@/content/theme";
 
 // Estática, mas refeita a cada 10 min (e na hora, quando o /adm altera a agenda) por causa dos próximos eventos
 export const revalidate = 600;
@@ -32,8 +31,6 @@ const ferramentas: { nome: Peca; giro: number }[] = [
   { nome: "halter", giro: 5 },
 ];
 
-const pilarCor: Cor[] = ["lima", "laranja", "amarelo"];
-
 export default function HomePage() {
   return (
     <>
@@ -45,7 +42,11 @@ export default function HomePage() {
           <FadeIn y={10}>
             <Rotulo numero={1}>Um novo espaço</Rotulo>
           </FadeIn>
-          <Titulo sans={home.intro.title.sans} serif={home.intro.title.serif} className="mt-6" />
+          <Titulo
+            sans={home.intro.title.sans}
+            serif={home.intro.title.serif}
+            className="mt-6"
+          />
           <FadeIn delay={0.25}>
             <p className="mt-8 max-w-2xl text-lead">{home.intro.body}</p>
           </FadeIn>
@@ -101,12 +102,22 @@ export default function HomePage() {
             </FadeIn>
             <Titulo size="s" serif={home.instrument.lead} className="mt-6" />
             <FadeIn delay={0.2}>
-              <p className="mt-8 text-corpo font-bold">{home.instrument.listIntro}</p>
+              <p className="mt-8 text-corpo font-bold">
+                {home.instrument.listIntro}
+              </p>
             </FadeIn>
             <ul aria-hidden className="mt-10 hidden grid-cols-3 gap-4 md:grid">
               {ferramentas.map((f, i) => (
                 <li key={f.nome}>
-                  <Recorte nome={f.nome} tipo="adesivo" decorativo descola giro={f.giro} delay={i * 0.06} sizes="120px" />
+                  <Recorte
+                    nome={f.nome}
+                    tipo="adesivo"
+                    decorativo
+                    descola
+                    giro={f.giro}
+                    delay={i * 0.06}
+                    sizes="120px"
+                  />
                 </li>
               ))}
             </ul>
@@ -114,8 +125,16 @@ export default function HomePage() {
         </div>
         <ol className="md:col-span-6 md:col-start-7">
           {home.instrument.items.map((item, i) => (
-            <FadeIn as="li" key={item} delay={0.03 * i} y={10} className="flex items-baseline gap-5 border-b-2 border-vinho py-5 first:border-t-2">
-              <span className="w-9 shrink-0 font-display text-xl leading-none">{String(i + 1).padStart(2, "0")}</span>
+            <FadeIn
+              as="li"
+              key={item}
+              delay={0.03 * i}
+              y={10}
+              className="flex items-baseline gap-5 border-b-2 border-vinho py-5 first:border-t-2"
+            >
+              <span className="w-9 shrink-0 font-display text-xl leading-none">
+                {String(i + 1).padStart(2, "0")}
+              </span>
               <span className="text-corpo md:text-xl">
                 <Rich text={item} />
               </span>
@@ -135,31 +154,54 @@ export default function HomePage() {
             </Rotulo>
           </FadeIn>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {home.pillars.map((p, i) => (
-              <FadeIn key={p.href} delay={i * 0.1}>
-                <Link
-                  href={p.href}
-                  className={`descola group relative flex h-full min-h-[26rem] flex-col overflow-hidden p-7 shadow-[6px_8px_0_rgb(0_0_0/0.35)] md:p-8 ${blocoClasses[pilarCor[i]]}`}
-                  style={{ "--descola-giro": i % 2 ? "1.2deg" : "-1.2deg" } as React.CSSProperties}
-                >
-                  <span aria-hidden className="papel" />
-                  <span className="relative font-display text-xl leading-none">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="relative mt-4 font-display text-display-s">{p.label}.</h2>
-                  <p className="relative z-10 mt-3 max-w-[18ch] text-corpo sm:max-w-[24ch]">{p.text}</p>
-                  <span className="rotulo relative mt-6 inline-flex items-center gap-2">
-                    Saiba mais <Arrow />
-                  </span>
-                  <Recorte
-                    nome={p.peca}
-                    decorativo
-                    giro={i % 2 ? 8 : -8}
-                    delay={0.15 + i * 0.1}
-                    sizes="200px"
-                    className="pointer-events-none absolute -right-6 -bottom-8 w-32 sm:w-40 md:w-44"
-                  />
-                </Link>
-              </FadeIn>
-            ))}
+            {home.pillars.map((p, i) => {
+              // cada card leva a cor-assinatura da página para onde aponta
+              const cor = corDaRota(p.href);
+              // texto pequeno não vai direto sobre azul/vermelho: entra numa tarja creme
+              const tarja =
+                cor === "azul" || cor === "vermelho"
+                  ? "bg-creme text-vinho"
+                  : "";
+              return (
+                <FadeIn key={p.href} delay={i * 0.1}>
+                  <Link
+                    href={p.href}
+                    className={`descola group relative flex h-full min-h-[26rem] flex-col overflow-hidden p-7 shadow-[6px_8px_0_rgb(0_0_0/0.35)] md:p-8 ${blocoClasses[cor]}`}
+                    style={
+                      {
+                        "--descola-giro": i % 2 ? "1.2deg" : "-1.2deg",
+                      } as React.CSSProperties
+                    }
+                  >
+                    <span aria-hidden className="papel" />
+                    <span className="relative font-display text-xl leading-none">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="relative mt-4 font-display text-display-s">
+                      {p.label}.
+                    </h2>
+                    <p
+                      className={`relative z-10 mt-3 max-w-[18ch] text-corpo sm:max-w-[24ch] ${tarja && `${tarja} self-start px-3 py-2`}`}
+                    >
+                      {p.text}
+                    </p>
+                    <span
+                      className={`rotulo relative z-10 mt-6 inline-flex items-center gap-2 self-start ${tarja && `${tarja} px-2.5 py-1.5`}`}
+                    >
+                      Saiba mais <Arrow />
+                    </span>
+                    <Recorte
+                      nome={p.peca}
+                      decorativo
+                      giro={i % 2 ? 8 : -8}
+                      delay={0.15 + i * 0.1}
+                      sizes="200px"
+                      className="pointer-events-none absolute -right-6 -bottom-8 w-32 sm:w-40 md:w-44"
+                    />
+                  </Link>
+                </FadeIn>
+              );
+            })}
           </div>
         </div>
       </Bloco>
@@ -177,7 +219,13 @@ export default function HomePage() {
             <ContactList />
           </FadeIn>
           <FadeIn delay={0.3} className="mt-10">
-            <Button href={whatsappLink("Olá! Gostaria de agendar uma aula no Vilela Vianna Estúdios.")}>Agende sua aula</Button>
+            <Button
+              href={whatsappLink(
+                "Olá! Gostaria de agendar uma aula no Vilela Vianna Estúdios.",
+              )}
+            >
+              Agende sua aula
+            </Button>
           </FadeIn>
         </div>
         <FotoColada

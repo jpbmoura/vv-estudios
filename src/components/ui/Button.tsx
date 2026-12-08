@@ -44,6 +44,7 @@ export function Button({ href, children, variant = "solid", className = "" }: Pr
     return (
       <a href={href} className={cls} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {content}
+        {newTab && <span className="sr-only"> (abre em nova aba)</span>}
       </a>
     );
   }

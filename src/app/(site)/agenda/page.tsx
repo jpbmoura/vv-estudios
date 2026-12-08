@@ -53,7 +53,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
       <section className="container-page pt-36 pb-24 md:pt-44 md:pb-32">
         <FadeIn className="mb-8 flex items-end justify-between gap-6">
           <h2 className="font-display text-display-m">
-            <span className="capitalize">{formatMonthName(month)}</span> <span className="text-vinho/45">{year}</span>
+            <span className="capitalize">{formatMonthName(month)}</span> <span className="text-texto-suave">{year}</span>
           </h2>
           {month === current && <span className="rotulo hidden bg-amarelo px-2 py-1 sm:block">Este mês</span>}
         </FadeIn>

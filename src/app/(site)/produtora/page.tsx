@@ -11,7 +11,7 @@ import { Rotulo } from "@/components/ui/Rotulo";
 import { Titulo } from "@/components/ui/Titulo";
 import { fotos } from "@/content/brand";
 import { produtora } from "@/content/produtora";
-import { mailtoLink } from "@/content/site";
+import { whatsappLink } from "@/content/site";
 import { ponto } from "@/lib/texto";
 
 export const metadata: Metadata = {
@@ -71,7 +71,7 @@ export default function ProdutoraPage() {
               <Paragraphs items={produtora.brand.body} className="text-corpo" />
             </FadeIn>
             <FadeIn delay={0.3} className="mt-10">
-              <Button href={mailtoLink("Parceria com o Vilela Vianna Estúdios")}>{produtora.brand.cta}</Button>
+              <Button href={whatsappLink("Olá! Tenho interesse em uma parceria com o Vilela Vianna Estúdios.")}>{produtora.brand.cta}</Button>
             </FadeIn>
           </div>
           <FotoColada
@@ -105,7 +105,7 @@ export default function ProdutoraPage() {
         <FadeIn delay={0.2} className="md:col-span-5 md:col-start-8">
           <Paragraphs items={produtora.talents.body} className="text-corpo" />
           <div className="mt-10">
-            <Button href={mailtoLink("Portfólio para o Vilela Vianna Estúdios")} variant="outline">
+            <Button href={whatsappLink("Olá! Gostaria de enviar meu portfólio para o Vilela Vianna Estúdios.")} variant="outline">
               {produtora.talents.cta}
             </Button>
           </div>

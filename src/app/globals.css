@@ -1,53 +1,102 @@
 @import "tailwindcss";
 
+/*
+ * Vilela Vianna Estúdios — design system (brandbook 18/11/2026).
+ * Papel creme, tinta vinho, cor em blocos chapados, colagem de recortes.
+ * Referência visual e catálogo: /ds
+ */
 @theme {
-  --color-ink: #000000;
-  --color-ink-2: #0d0c0b;
-  --color-ink-3: #171513;
-  --color-bone: #ede6d8;
-  --color-mute: #a39d92;
-  --color-gold: #b8862f;
-  --color-gold-light: #d4a857;
-  --color-silver: #b5b5b5;
-  --color-line: rgb(237 230 216 / 0.12);
+  /* Paleta: três de base, cinco de bloco */
+  --color-rosa: #ff8ae6;
+  --color-creme: #e4ded3;
+  --color-vinho: #2b0d21;
+  --color-vermelho: #e53b2e;
+  --color-laranja: #f2852f;
+  --color-amarelo: #ffdf00;
+  --color-lima: #d6f03c;
+  --color-azul: #3a4aff;
 
-  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  /* Semânticos (tema creme) */
+  --color-fundo: var(--color-creme);
+  --color-texto: var(--color-vinho);
+  --color-texto-suave: #6b5563;
+  --color-linha: rgb(43 13 33 / 0.22);
+  --color-acao: var(--color-vinho);
+  --color-texto-acao: var(--color-creme);
+  --color-destaque: var(--color-amarelo);
+  --color-foco: var(--color-azul);
+  /* Erro de formulário: o vermelho da marca escurecido para passar 4.5:1 sobre creme (6,1:1) */
+  --color-erro: #a3231b;
+  /* Sobre fundo vinho (rodapé) */
+  --color-texto-suave-escuro: #b8a9b2;
+  --color-linha-escura: rgb(228 222 211 / 0.28);
 
+  --font-display: var(--font-abril), Georgia, serif;
+  --font-sans: var(--font-gothic), "Helvetica Neue", Arial, sans-serif;
+  /* Reservado: o itálico serifado do brandbook ainda não foi identificado */
+  --font-italic: var(--font-display);
+
+  /* Escala tipográfica (DS), fluida entre celular e desktop */
+  --text-display-xl: clamp(4.5rem, 2.6rem + 8vw, 7.5rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-l: clamp(3.25rem, 2.4rem + 3.6vw, 5rem);
+  --text-display-l--line-height: 0.95;
+  --text-display-m: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --text-display-m--line-height: 1;
+  --text-display-s: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-display-s--line-height: 1.05;
+  --text-dia: clamp(2.25rem, 1.9rem + 1.4vw, 3rem);
+  --text-dia--line-height: 1;
+  --text-lead: clamp(1.2rem, 1.1rem + 0.45vw, 1.375rem);
+  --text-lead--line-height: 1.4;
+  --text-corpo: 1.125rem;
+  --text-corpo--line-height: 1.5;
+  --text-legenda: 0.9375rem;
+  --text-legenda--line-height: 1.45;
+  --text-rotulo: 0.8125rem;
+  --text-rotulo--line-height: 1.2;
+
+  --shadow-recorte: 6px 8px 0 rgb(43 13 33 / 0.22);
+  --shadow-dura: 4px 4px 0 var(--color-vinho);
+  --shadow-plano: 6px 8px 0 var(--color-vinho);
+
+  /* Motion: "bate e cola" (overshoot) e "corte reto de tesoura" */
+  --ease-cola: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-corte: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-curtain: cubic-bezier(0.22, 1, 0.36, 1);
-
-  --text-display: clamp(2.75rem, 1.6rem + 5vw, 6.5rem);
-  --text-display--line-height: 1.02;
-  --text-title: clamp(2.1rem, 1.5rem + 2.6vw, 4rem);
-  --text-title--line-height: 1.08;
-  --text-lead: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
-  --text-lead--line-height: 1.5;
 }
 
 @layer base {
   html {
-    background: var(--color-ink);
-    color-scheme: dark;
+    background: var(--color-fundo);
+    color-scheme: light;
+    /* âncoras e foco não ficam escondidos atrás do header fixo */
+    scroll-padding-top: 6rem;
+  }
+
+  /* Recortes sangram para fora dos blocos: corta só na horizontal, sem criar rolagem */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   body {
-    background: var(--color-ink);
-    color: var(--color-bone);
+    background: var(--color-fundo);
+    color: var(--color-texto);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-amarelo);
+    color: var(--color-vinho);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-gold-light);
-    outline-offset: 4px;
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
   }
 
   h1,
@@ -78,54 +127,299 @@ html.lenis body {
     width: 100%;
     max-width: 1440px;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    padding-inline: clamp(1.25rem, 4.4vw, 4rem);
   }
 
-  /* Rótulo em caixa alta entre filetes, como o "ESTÚDIOS" da logo */
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.32em;
+  /* Rótulo numerado: "01 / QUEM SOMOS" */
+  .rotulo {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: var(--text-rotulo);
+    line-height: 1.2;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--color-gold-light);
   }
 
   .prose-vv > * + * {
-    margin-top: 1.25em;
+    margin-top: 1.1em;
   }
   .prose-vv strong {
-    font-weight: 600;
-    color: var(--color-bone);
+    font-weight: 700;
+  }
+  /* Tarja amarela de marca-texto (==trecho== na copy). Varre a linha ao entrar na tela;
+     sem scroll-driven animations ou com menos movimento, já aparece pintada. */
+  .marca-texto {
+    color: inherit;
+    background: linear-gradient(var(--color-amarelo), var(--color-amarelo)) no-repeat 0 0 / 100% 100%;
+    /* a tarja passa um pouco das letras sem empurrar o texto vizinho */
+    padding-inline: 0.15em;
+    margin-inline: -0.15em;
   }
   .prose-vv em {
-    font-style: italic;
+    font-style: normal;
+    font-weight: 700;
   }
 
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.6s var(--ease-curtain);
+  .link-sublinhado {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur, 0.18s) ease;
   }
-  .link-underline:hover,
-  .link-underline:focus-visible,
-  .link-underline[aria-current="page"] {
-    background-size: 100% 1px;
+  .link-sublinhado:hover,
+  .link-sublinhado:focus-visible,
+  .link-sublinhado[aria-current="page"] {
+    text-decoration-color: currentColor;
+  }
+
+  /* Papel amassado dentro dos blocos de cor (estático, multiplicado) */
+  .papel {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background-image: url("/brand/papel/papel-amassado.webp");
+    /* escala pela largura (nunca além dos 1920px do original) e repete na vertical sem emenda;
+       no celular as dobras ficam no tamanho de uma tela de 1200px, e não miúdas */
+    background-size: max(100%, 75rem) auto;
+    background-repeat: repeat-y;
+    background-position: center top;
+    mix-blend-mode: multiply;
+  }
+
+  /* Sombra dura de papel atrás de recortes (PNG com alfa) */
+  .sombra-recorte {
+    filter: drop-shadow(6px 8px 0 rgb(43 13 33 / 0.22));
+  }
+
+  /* Hover "descola": o adesivo/cartão levanta do papel e a sombra cresce */
+  .descola {
+    transition:
+      transform 0.45s var(--ease-cola),
+      box-shadow 0.45s var(--ease-cola),
+      filter 0.45s var(--ease-cola);
+  }
+  .descola:hover,
+  .descola:focus-visible {
+    transform: translate(-2px, -3px) rotate(var(--descola-giro, -1.5deg));
+  }
+  .descola.sombra-recorte:hover {
+    filter: drop-shadow(10px 13px 0 rgb(43 13 33 / 0.26));
   }
 }
 
-/* Grão de película sobre tudo, bem discreto */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
+html[data-intro="seen"] .intro {
+  display: none;
+}
+
+/*
+ * Intro "fita cola o logo" (capa do brandbook): no papel rosa, a etiqueta do logo bate e a fita
+ * azul estica por cima, colando-a. Segura um instante; a fita descola, o papel rosa é cortado de
+ * cima para baixo (o header aparece primeiro) e o logo voa para o lugar dele no header.
+ * O voo é JS (Intro.tsx, a partir de 1,4s), porque mede o destino.
+ */
+.intro {
+  /* rede de segurança caso o JS não rode */
+  animation: intro-reserva 0s linear 3.6s both;
+}
+.intro-fundo {
+  animation: intro-corte 0.5s var(--ease-corte) 1.45s both;
+}
+.intro-logo {
+  animation: carimbo-forte 0.45s var(--ease-cola) 0.1s both;
+}
+.intro-fita {
+  transform-origin: right center;
+  animation: intro-fita-descola 0.22s var(--ease-corte) 1.25s both;
+}
+.intro-fita-img {
+  transform-origin: left center;
+  animation: fita-in 0.35s var(--ease-corte) 0.55s both;
+}
+/* O logo do header espera o da intro pousar (o JS tira o data-intro-voo no pouso) */
+html[data-intro-voo] [data-logo-alvo] {
+  animation: logo-espera 3.6s step-end both;
+}
+@keyframes logo-espera {
+  from {
+    visibility: hidden;
+  }
+}
+@keyframes intro-corte {
+  to {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+}
+@keyframes intro-fita-descola {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.2);
+  }
+}
+@keyframes intro-reserva {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes carimbo-forte {
+  from {
+    opacity: 0;
+    transform: scale(1.25) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+/* Transição de página: tarja da cor da rota cruza a tela */
+.tarja-pagina {
+  animation: tarja 0.7s var(--ease-corte) both;
+}
+@keyframes tarja {
+  0% {
+    clip-path: inset(0% 100% 0% 0%);
+  }
+  45% {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 100%);
+  }
+}
+/* Com a tarja passando, o conteúdo entra logo atrás dela */
+.tarja-pagina + .page-in {
+  --page-d: 0.3s;
+}
+.page-in {
+  animation: page-in 0.5s var(--ease-curtain) both;
+  animation-delay: var(--page-d, 0s);
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/*
+ * Entradas acima da dobra em CSS puro: começam na primeira pintura, sem esperar a
+ * hidratação (bom para o LCP). Na primeira visita esperam a intro sair.
+ */
+.hero-in {
+  animation: hero-in 0.6s var(--ease-curtain) both;
+  animation-delay: var(--d, 0s);
+}
+.word-in {
+  display: inline-block;
+  animation: word-in 0.5s var(--ease-curtain) both;
+  animation-delay: var(--d, 0s);
+}
+.carimbo-in {
+  display: inline-block;
+  animation: carimbo 0.45s var(--ease-cola) both;
+  animation-delay: var(--d, 0s);
+}
+.cola-in {
+  animation: cola 0.5s var(--ease-cola) both;
+  animation-delay: var(--d, 0s);
+}
+.fita-in {
+  transform-origin: left center;
+  animation: fita-in 0.35s var(--ease-corte) both;
+  animation-delay: var(--d, 0s);
+}
+.etiqueta-in {
+  animation: etiqueta 0.4s var(--ease-corte) both;
+  animation-delay: var(--d, 0s);
+}
+.chiclete-in {
+  transform-origin: 50% 60%;
+  animation: chiclete 0.7s var(--ease-cola) both;
+  animation-delay: var(--d, 0s);
+}
+html:not([data-intro="seen"]) :is(.hero-in, .word-in, .carimbo-in, .cola-in, .fita-in, .etiqueta-in, .chiclete-in) {
+  animation-delay: calc(var(--d, 0s) + 1.5s);
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--y, 16px));
+  }
+}
+@keyframes word-in {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes carimbo {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+/* A rotação-base fica na propriedade `rotate` do elemento; aqui só o desvio da entrada */
+@keyframes cola {
+  from {
+    opacity: 0;
+    transform: scale(1.12) rotate(6deg);
+  }
+}
+@keyframes fita-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes etiqueta {
+  from {
+    clip-path: inset(0% 100% 0% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
+@keyframes chiclete {
+  from {
+    transform: scale(0.5);
+  }
+}
+
+/* Seta do hero: pula em dois quadros, como stop-motion */
+.seta-pula {
+  display: inline-block;
+  animation: seta-pula 2s steps(1) infinite;
+}
+@keyframes seta-pula {
+  0%,
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(6px);
+  }
+  90% {
+    transform: translateY(2px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .marca-texto {
+      animation: marca-texto linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 40%;
+    }
+  }
+}
+@keyframes marca-texto {
+  from {
+    background-size: 0% 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -135,132 +429,27 @@ html.lenis body {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-html[data-intro="seen"] .intro {
-  display: none;
-}
-
-/* Cortina: logo entra, segura, e a cortina sobe a partir de 1.4s */
-.intro {
-  animation: intro-out 1.1s var(--ease-curtain) 1.4s both;
-}
-.intro-logo {
-  animation:
-    intro-logo 1s var(--ease-curtain) both,
-    intro-logo-out 0.8s var(--ease-curtain) 1.35s forwards;
-}
-.intro-line {
-  transform-origin: center;
-  animation:
-    intro-line 1.2s var(--ease-curtain) 0.2s both,
-    intro-logo-out 0.8s var(--ease-curtain) 1.35s forwards;
-}
-@keyframes intro-out {
-  to {
-    clip-path: inset(0% 0% 100% 0%);
-    visibility: hidden;
-  }
-}
-@keyframes intro-logo {
-  from {
-    opacity: 0;
-    transform: scale(0.94);
-    filter: blur(6px);
-  }
-}
-@keyframes intro-logo-out {
-  to {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
-}
-@keyframes intro-line {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-/*
- * Entradas acima da dobra em CSS puro: começam na primeira pintura, sem esperar
- * a hidratação (bom para o LCP). Na primeira visita esperam a cortina de abertura.
- */
-.hero-in {
-  animation: hero-in 1.1s var(--ease-curtain) both;
-  animation-delay: var(--d, 0s);
-}
-.word-in {
-  display: inline-block;
-  animation: word-in 1s var(--ease-curtain) both;
-  animation-delay: var(--d, 0s);
-}
-html:not([data-intro="seen"]) :is(.hero-in, .word-in) {
-  animation-delay: calc(var(--d, 0s) + 1.35s);
-}
-.page-in {
-  animation: page-in 0.9s var(--ease-curtain) both;
-}
-.page-line {
-  transform-origin: left;
-  animation: page-line 1.2s var(--ease-curtain) both;
-}
-.img-in {
-  animation: img-in 1.4s var(--ease-curtain) both;
-  animation-delay: var(--d, 0s);
-}
-.img-in > * {
-  animation: img-zoom 1.8s var(--ease-curtain) both;
-  animation-delay: var(--d, 0s);
-}
-html:not([data-intro="seen"]) :is(.img-in, .img-in > *) {
-  animation-delay: calc(var(--d, 0s) + 1.2s);
-}
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-@keyframes page-line {
-  0% {
-    transform: scaleX(0);
-    opacity: 1;
-  }
-  60% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleX(1);
-    opacity: 0;
-  }
-}
-@keyframes img-in {
-  from {
-    clip-path: inset(100% 0% 0% 0%);
-  }
-  to {
-    clip-path: inset(0% 0% 0% 0%);
-  }
-}
-@keyframes img-zoom {
-  from {
-    transform: scale(1.12);
-  }
-}
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(var(--y, 24px));
-  }
-}
-@keyframes word-in {
-  from {
-    transform: translateY(110%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :is(.intro, .hero-in, .word-in, .intro-logo, .intro-line, .page-in, .page-line, .img-in, .img-in > *) {
+  :is(
+      .intro,
+      .intro-fundo,
+      .intro-fita,
+      .intro-fita-img,
+      .intro-logo,
+      [data-logo-alvo],
+      .tarja-pagina,
+      .page-in,
+      .hero-in,
+      .word-in,
+      .carimbo-in,
+      .cola-in,
+      .fita-in,
+      .etiqueta-in,
+      .chiclete-in,
+      .seta-pula
+    ) {
     animation: none !important;
+  }
+  .tarja-pagina {
+    display: none;
   }
 }

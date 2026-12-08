@@ -125,8 +125,8 @@ function EventFormFields({ id, values, backHref, state, action, pending }: Field
         </div>
       </div>
 
-      <fieldset className="grid gap-6 border border-line p-6 md:col-span-2 md:grid-cols-2">
-        <legend className="px-2 text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-gold-light">Repetição</legend>
+      <fieldset className="grid gap-6 border border-linha p-6 md:col-span-2 md:grid-cols-2">
+        <legend className="px-2 rotulo text-texto">Repetição</legend>
 
         <div>
           <label htmlFor="freq" className={labelClass}>
@@ -192,7 +192,7 @@ function EventFormFields({ id, values, backHref, state, action, pending }: Field
         </div>
 
         {id && freq !== "none" && (
-          <p className="text-sm text-mute md:col-span-2">
+          <p className="text-sm text-texto-suave md:col-span-2">
             As alterações valem para todas as datas da série. Para mudar ou cancelar um dia só, use “Alterar” na lista de datas.
           </p>
         )}
@@ -237,7 +237,7 @@ function EventFormFields({ id, values, backHref, state, action, pending }: Field
       </div>
 
       {state.message && (
-        <p role="alert" className="text-sm text-red-300 md:col-span-2">
+        <p role="alert" className="text-sm text-erro md:col-span-2">
           {state.message}
         </p>
       )}
@@ -246,7 +246,7 @@ function EventFormFields({ id, values, backHref, state, action, pending }: Field
         <button type="submit" disabled={pending} className={buttonClass("solid", "cursor-pointer disabled:opacity-60")}>
           <span className="relative">{pending ? "Salvando…" : id ? "Salvar alterações" : "Cadastrar evento"}</span>
         </button>
-        <Link href={backHref} className="link-underline pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bone/70 hover:text-bone">
+        <Link href={backHref} className="link-sublinhado pb-1 rotulo">
           Cancelar
         </Link>
       </div>

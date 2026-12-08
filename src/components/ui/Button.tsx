@@ -1,26 +1,31 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+type Variant = "solid" | "outline" | "destaque" | "creme" | "text";
+
 type Props = {
   href: string;
   children: ReactNode;
-  variant?: "solid" | "outline" | "text";
+  variant?: Variant;
   className?: string;
 };
 
 const base =
-  "group relative inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] transition-colors duration-500 ease-curtain";
+  "group relative inline-flex items-center gap-3 font-sans text-base font-bold uppercase leading-none tracking-[0.06em] transition-[transform,box-shadow] duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-45";
 
-const variants = {
-  solid:
-    "overflow-hidden bg-gold px-7 py-4 text-ink before:absolute before:inset-0 before:origin-bottom before:scale-y-0 before:bg-bone before:transition-transform before:duration-500 before:ease-curtain hover:before:scale-y-100",
-  outline:
-    "overflow-hidden border border-gold/60 px-7 py-4 text-bone before:absolute before:inset-0 before:origin-bottom before:scale-y-0 before:bg-gold before:transition-transform before:duration-500 before:ease-curtain hover:text-ink hover:before:scale-y-100",
-  text: "text-gold-light hover:text-bone",
+/** Botões chapados levantam do papel no hover (sombra dura de 4px), como no DS */
+const solidos = "border-2 px-6 py-4 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none disabled:hover:translate-0 disabled:hover:shadow-none";
+
+const variants: Record<Variant, string> = {
+  solid: `${solidos} border-acao bg-acao text-texto-acao hover:shadow-[4px_4px_0_var(--color-amarelo)]`,
+  outline: `${solidos} border-current bg-transparent hover:shadow-[4px_4px_0_currentColor]`,
+  destaque: `${solidos} border-amarelo bg-amarelo text-vinho hover:shadow-[4px_4px_0_var(--color-vinho)]`,
+  creme: `${solidos} border-creme bg-creme text-vinho hover:shadow-[4px_4px_0_var(--color-vinho)]`,
+  text: "text-sm tracking-[0.18em] underline decoration-2 underline-offset-[0.4em] decoration-transparent hover:decoration-current",
 };
 
 /** Mesmo visual para <button> (formulários do /adm), que o Button abaixo não cobre por ser link */
-export function buttonClass(variant: Props["variant"] = "solid", className = "") {
+export function buttonClass(variant: Variant = "solid", className = "") {
   return `${base} ${variants[variant]} ${className}`;
 }
 
@@ -28,7 +33,7 @@ export function Button({ href, children, variant = "solid", className = "" }: Pr
   const external = /^(https?:|mailto:|tel:)/.test(href);
   const content = (
     <>
-      <span className="relative">{children}</span>
+      <span>{children}</span>
       <Arrow />
     </>
   );
@@ -39,6 +44,7 @@ export function Button({ href, children, variant = "solid", className = "" }: Pr
     return (
       <a href={href} className={cls} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {content}
+        {newTab && <span className="sr-only"> (abre em nova aba)</span>}
       </a>
     );
   }
@@ -49,27 +55,11 @@ export function Button({ href, children, variant = "solid", className = "" }: Pr
   );
 }
 
+/** Seta tipográfica (a marca não tem ícones): anda um passo no hover */
 export function Arrow() {
   return (
-    <span aria-hidden className="relative block h-3 w-5 overflow-hidden">
-      <svg
-        viewBox="0 0 20 12"
-        className="absolute inset-0 h-3 w-5 transition-transform duration-500 ease-curtain group-hover:translate-x-full"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      >
-        <path d="M0 6h18M13 1l5 5-5 5" />
-      </svg>
-      <svg
-        viewBox="0 0 20 12"
-        className="absolute inset-0 h-3 w-5 -translate-x-full transition-transform duration-500 ease-curtain group-hover:translate-x-0"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-      >
-        <path d="M0 6h18M13 1l5 5-5 5" />
-      </svg>
+    <span aria-hidden className="inline-block transition-transform duration-300 ease-[var(--ease-cola)] group-hover:translate-x-1">
+      →
     </span>
   );
 }

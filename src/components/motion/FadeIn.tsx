@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import { EASE } from "./ease";
 
@@ -10,12 +10,12 @@ type Props = {
   delay?: number;
   y?: number;
   as?: "div" | "li" | "section" | "article";
-  /** abertura da página: anima em CSS assim que pinta (e espera a cortina de intro) */
+  /** abertura da página: anima em CSS assim que pinta (e espera a intro) */
   hero?: boolean;
 };
 
-export function FadeIn({ children, className, delay = 0, y = 24, as = "div", hero = false }: Props) {
-  const reduce = useReducedMotion();
+/** Entrada curta e discreta para texto corrido e grupos; o "show" fica com recortes e títulos. */
+export function FadeIn({ children, className, delay = 0, y = 16, as = "div", hero = false }: Props) {
   const Comp = motion[as];
 
   if (hero) {
@@ -33,7 +33,7 @@ export function FadeIn({ children, className, delay = 0, y = 24, as = "div", her
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={reduce ? { duration: 0 } : { duration: 1.1, ease: EASE, delay }}
+      transition={{ duration: 0.6, ease: EASE, delay }}
     >
       {children}
     </Comp>

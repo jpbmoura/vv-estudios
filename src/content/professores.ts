@@ -30,6 +30,18 @@ export const professores = {
       ],
     },
     {
+      name: "Vítor Berti",
+      role: "Professor de improviso cômico · Atuação para comercial",
+      image: "/images/vitor.jpg",
+      alt: "Vítor Berti sorrindo, com a mão no queixo, de camisa branca e suspensórios marrons, sobre fundo cinza-azulado",
+      bio: [
+        "Ator desde os 6 anos, o curitibano Vítor Berti é formado em Licenciatura em Teatro pela UNESPAR – FAP. É ator, diretor, improvisador, roteirista, dublador e professor de teatro, com trabalhos no palco, no audiovisual, na televisão e na publicidade.",
+        "A improvisação é o centro da sua pesquisa, especialmente na comédia, na criação coletiva e nas narrativas espontâneas. Integra o Grupo de Risco, de São Paulo, com apresentações mensais de *Noite Estranha, Geral Sentiu*, e é codiretor de *Que Novela!*, espetáculo de improvisação long form inspirado no universo das novelas latino-americanas. Em 2025, recebeu uma bolsa internacional para o Vintage Improv Festival, no Maine (EUA), onde atuou, dirigiu um espetáculo e participou de workshops.",
+        "Na publicidade, fez campanhas e filmes para marcas como O Boticário, Copel, Dunlop, OdontoClinic e Hospital Angelina Caron. Também participou de curtas e longas-metragens, de festivais de teatro em Curitiba, São Paulo, Rio de Janeiro, Ponta Grossa e Itajaí, e foi assistente de direção da última montagem da Cia. G2 do Teatro Guaíra.",
+        "Fora de cena, toca violão e guitarra, canta e garante que teria construído uma bela (e breve) carreira no basquete.",
+      ],
+    },
+    {
       name: "Synergy Ensino da Dança",
       role: "Aulas de jazz · Teatro Musical",
       image: "/images/synergy-4x5.jpg",

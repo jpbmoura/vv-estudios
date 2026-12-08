@@ -1,10 +1,11 @@
+/** Campos do /adm (tema creme do DS, sem enfeites): canto de 2px, borda vinho, foco azul */
 export const inputClass =
-  "w-full border border-line bg-ink-2 px-4 py-3 text-base text-bone placeholder:text-mute/60 transition-colors duration-300 focus:border-gold focus:outline-none aria-[invalid=true]:border-red-400/70";
+  "w-full rounded-[2px] border-2 border-vinho/40 bg-white/60 px-4 py-3 text-base text-texto placeholder:text-texto-suave/80 transition-colors duration-150 focus:border-azul focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foco aria-[invalid=true]:border-erro";
 
-export const labelClass = "mb-2 block text-[0.68rem] font-medium uppercase tracking-[0.24em] text-mute";
+export const labelClass = "rotulo mb-2 block";
 
-export const errorClass = "mt-2 text-sm text-red-300";
+export const errorClass = "mt-2 text-sm font-bold text-erro";
 
 /** Opção marcável (checkbox/radio escondido) no formato de etiqueta */
 export const chipClass =
-  "cursor-pointer select-none border border-line px-4 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-mute transition-colors duration-300 hover:text-bone has-[:checked]:border-gold has-[:checked]:bg-gold/10 has-[:checked]:text-gold-light has-[:focus-visible]:outline has-[:focus-visible]:outline-gold";
+  "rotulo cursor-pointer select-none border-2 border-vinho/40 px-4 py-2.5 transition-colors duration-150 hover:border-vinho has-[:checked]:border-vinho has-[:checked]:bg-amarelo has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-foco";

@@ -87,7 +87,7 @@ export function OccurrenceForm({ eventId, date, initial, backHref }: Props) {
       </div>
 
       {state.message && (
-        <p role="alert" className="text-sm text-red-300 md:col-span-2">
+        <p role="alert" className="text-sm text-erro md:col-span-2">
           {state.message}
         </p>
       )}
@@ -96,7 +96,7 @@ export function OccurrenceForm({ eventId, date, initial, backHref }: Props) {
         <button type="submit" disabled={pending} className={buttonClass("solid", "cursor-pointer disabled:opacity-60")}>
           <span className="relative">{pending ? "Salvando…" : "Salvar só esta data"}</span>
         </button>
-        <Link href={backHref} className="link-underline pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bone/70 hover:text-bone">
+        <Link href={backHref} className="link-sublinhado pb-1 rotulo">
           Voltar
         </Link>
       </div>

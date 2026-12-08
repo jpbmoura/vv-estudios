@@ -15,18 +15,18 @@ type Props = {
 export function ToggleBanner({ enabled, label, onText, offText, action, hidden = {} }: Props) {
   return (
     <div
-      className={`mb-12 flex flex-col gap-5 border px-6 py-5 sm:flex-row sm:items-center sm:justify-between ${
-        enabled ? "border-gold/50 bg-gold/5" : "border-line bg-ink-2"
+      className={`mb-12 flex flex-col gap-5 border-2 border-vinho px-6 py-5 sm:flex-row sm:items-center sm:justify-between ${
+        enabled ? "bg-lima" : "bg-vinho/5"
       }`}
     >
       <div>
-        <p className="flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.24em]">
-          <span aria-hidden className={`size-2 rounded-full ${enabled ? "bg-gold-light" : "bg-mute/60"}`} />
-          <span className={enabled ? "text-gold-light" : "text-mute"}>
+        <p className="rotulo flex items-center gap-3">
+          <span aria-hidden className={`size-2.5 rounded-full ${enabled ? "bg-vinho" : "border-2 border-vinho"}`} />
+          <span>
             {label} {enabled ? "visível no site" : "oculta no site"}
           </span>
         </p>
-        <p className="mt-2 text-sm text-mute">{enabled ? onText : offText}</p>
+        <p className="mt-2 text-legenda">{enabled ? onText : offText}</p>
       </div>
       <form action={action} className="shrink-0">
         <input type="hidden" name="enabled" value={String(!enabled)} />
@@ -34,9 +34,7 @@ export function ToggleBanner({ enabled, label, onText, offText, action, hidden =
           <input key={name} type="hidden" name={name} value={value} />
         ))}
         <button type="submit" className={buttonClass(enabled ? "outline" : "solid", "cursor-pointer")}>
-          <span className="relative">
-            {enabled ? "Desabilitar" : "Habilitar"} {label.toLowerCase()}
-          </span>
+          {enabled ? "Desabilitar" : "Habilitar"} {label.toLowerCase()}
         </button>
       </form>
     </div>

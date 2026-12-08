@@ -9,8 +9,8 @@ export default async function EditarEventoPage({ params }: PageProps<"/adm/event
 
   return (
     <>
-      <span className="eyebrow">Editar evento</span>
-      <h1 className="mt-4 mb-12 font-display text-title">{event.title}</h1>
+      <span className="rotulo">Editar evento</span>
+      <h1 className="mt-4 mb-12 font-display text-display-m">{event.title}</h1>
       <EventForm
         id={event.id}
         backHref={`/adm?mes=${event.startDate.slice(0, 7)}`}

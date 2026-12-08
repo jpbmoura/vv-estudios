@@ -1,9 +1,8 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { Paragraphs } from "../ui/Rich";
-import { EASE } from "../motion/ease";
 import { FadeIn } from "../motion/FadeIn";
 
 type Item = { title: string; body: readonly string[] };
@@ -16,33 +15,25 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-/** Disciplinas numeradas; no desktop um índice fixo ao lado marca a que está na tela. */
+/** Disciplinas numeradas; no desktop um índice fixo ao lado marca, com uma tarja amarela, a que está na tela. */
 export function ClassList({ items }: { items: readonly Item[] }) {
   const [active, setActive] = useState(0);
 
   return (
     <div className="grid gap-12 md:grid-cols-12 md:gap-16">
       <nav aria-label="Disciplinas" className="hidden md:col-span-4 md:block">
-        <ol className="sticky top-32 space-y-1">
+        <ol className="sticky top-28 space-y-1">
           {items.map((item, i) => (
             <li key={item.title}>
               <a
                 href={`#${slug(item.title)}`}
-                className={`group flex items-baseline gap-4 py-2 transition-colors duration-500 ${
-                  active === i ? "text-bone" : "text-mute hover:text-bone/80"
+                aria-current={active === i ? "true" : undefined}
+                className={`flex items-baseline gap-3 px-2 py-1.5 font-bold transition-colors duration-150 ${
+                  active === i ? "bg-amarelo" : "hover:bg-vinho/5"
                 }`}
               >
-                <span className="w-6 font-display text-sm italic text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <span className="relative">
-                  {item.title}
-                  {active === i && (
-                    <motion.span
-                      layoutId="class-indicator"
-                      className="absolute -left-3 top-1/2 size-[5px] -translate-y-1/2 rounded-full bg-gold"
-                      transition={{ duration: 0.6, ease: EASE }}
-                    />
-                  )}
-                </span>
+                <span className="w-7 font-display text-base font-normal">{String(i + 1).padStart(2, "0")}</span>
+                {item.title}
               </a>
             </li>
           ))}
@@ -67,13 +58,13 @@ function ClassBlock({ item, index, onActive }: { item: Item; index: number; onAc
   }, [inView, index, onActive]);
 
   return (
-    <article id={slug(item.title)} ref={ref} className="scroll-mt-32 border-t border-line py-12 md:py-16">
+    <article id={slug(item.title)} ref={ref} className="scroll-mt-28 border-t-2 border-vinho py-10 md:py-14">
       <FadeIn>
         <div className="flex items-baseline gap-5">
-          <span className="font-display text-lg italic text-gold md:text-xl">{String(index + 1).padStart(2, "0")}</span>
-          <h3 className="font-display text-[clamp(1.8rem,1.4rem+1.5vw,2.8rem)] leading-tight">{item.title}</h3>
+          <span className="font-display text-display-s leading-none">{String(index + 1).padStart(2, "0")}</span>
+          <h3 className="font-display text-display-s">{item.title}</h3>
         </div>
-        <Paragraphs items={item.body} className="mt-8 max-w-[62ch] text-lg leading-relaxed text-bone/80 md:pl-12" />
+        <Paragraphs items={item.body} className="mt-6 max-w-[62ch] text-corpo md:pl-14" />
       </FadeIn>
     </article>
   );

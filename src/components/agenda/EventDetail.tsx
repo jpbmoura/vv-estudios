@@ -13,7 +13,7 @@ export function EventDetail({ text }: { text: string }) {
   return (
     <div className="mt-4 max-w-2xl">
       {/* Fechado, os parágrafos viram uma linha só: senão uma linha em branco gasta metade do resumo */}
-      <p id={id} className={`leading-relaxed text-bone/75 ${long && !open ? "line-clamp-2" : "whitespace-pre-line"}`}>
+      <p id={id} className={`text-corpo ${long && !open ? "line-clamp-2" : "whitespace-pre-line"}`}>
         {long && !open ? text.replace(/\s*\n+\s*/g, " ") : text}
       </p>
       {long && (
@@ -22,7 +22,7 @@ export function EventDetail({ text }: { text: string }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={id}
-          className="link-underline mt-3 cursor-pointer pb-1 text-[0.66rem] font-semibold uppercase tracking-[0.22em] text-gold-light hover:text-bone"
+          className="rotulo link-sublinhado mt-3 cursor-pointer"
         >
           {open ? "Mostrar menos" : "Ler mais"}
         </button>

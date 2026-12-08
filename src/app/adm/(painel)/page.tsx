@@ -48,8 +48,8 @@ export default async function AdmPage({ searchParams }: PageProps<"/adm">) {
 
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <span className="eyebrow">Agenda</span>
-          <h1 className="mt-4 font-display text-title first-letter:uppercase">{formatMonth(month)}</h1>
+          <span className="rotulo">Agenda</span>
+          <h1 className="mt-4 font-display text-display-m first-letter:uppercase">{formatMonth(month)}</h1>
         </div>
         <Link href={`/adm/eventos/novo?mes=${month}`} className={buttonClass("solid")}>
           <span className="relative">Novo evento</span>
@@ -63,7 +63,7 @@ export default async function AdmPage({ searchParams }: PageProps<"/adm">) {
       <ViewTabs view={view} month={month} current={current} />
 
       {series.length === 0 ? (
-        <p className="py-20 text-center text-mute">Nenhum evento cadastrado neste mês.</p>
+        <p className="py-20 text-center text-texto-suave">Nenhum evento cadastrado neste mês.</p>
       ) : view === "calendario" ? (
         <PreviewNote enabled={enabled} hint={adminViews.calendarHint}>
           <MonthCalendar month={month} occurrences={occurrences} hrefFor={occurrenceHref} className="hidden md:block" />
@@ -73,16 +73,16 @@ export default async function AdmPage({ searchParams }: PageProps<"/adm">) {
         <>
           {recurring.length > 0 && (
             <section className="mt-12">
-              <h2 className="eyebrow">Séries que se repetem</h2>
-              <ul className="mt-6 divide-y divide-line border-y border-line">
+              <h2 className="rotulo">Séries que se repetem</h2>
+              <ul className="mt-6 divide-y divide-linha border-y border-linha">
                 {recurring.map((s) => {
                   const dates = byEvent.get(s.id) ?? [];
                   return (
                     <li key={s.id} className="py-6">
                       <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
                         <div className="w-44 shrink-0 text-sm">
-                          <span className="block font-display text-xl text-bone">{timeRange(s.startTime, s.endTime)}</span>
-                          <span className="block text-mute">{describeRecurrence(s)}</span>
+                          <span className="block font-display text-xl text-texto">{timeRange(s.startTime, s.endTime)}</span>
+                          <span className="block text-texto-suave">{describeRecurrence(s)}</span>
                         </div>
                         <EventSummary event={s} />
                         <Actions id={s.id} month={month} />
@@ -90,23 +90,23 @@ export default async function AdmPage({ searchParams }: PageProps<"/adm">) {
 
                       {dates.length > 0 && (
                         <details className="group mt-5 md:ml-52">
-                          <summary className="cursor-pointer list-none text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold-light marker:hidden hover:text-bone">
+                          <summary className="cursor-pointer list-none rotulo text-texto marker:hidden hover:text-texto">
                             <span aria-hidden className="mr-2 inline-block transition-transform duration-300 group-open:rotate-90">
                               →
                             </span>
                             {dates.length} {dates.length === 1 ? "data" : "datas"} neste mês
-                            {dates.some((o) => o.cancelled || o.modified) && <span className="ml-3 text-mute">· com alterações</span>}
+                            {dates.some((o) => o.cancelled || o.modified) && <span className="ml-3 text-texto-suave">· com alterações</span>}
                           </summary>
-                          <ul className="mt-4 divide-y divide-line border-y border-line">
+                          <ul className="mt-4 divide-y divide-linha border-y border-linha">
                             {dates.map((o) => (
                               <li key={o.key} className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3 text-sm">
-                                <span className={`w-40 ${o.cancelled ? "text-mute line-through" : "text-bone"}`}>
+                                <span className={`w-40 ${o.cancelled ? "text-texto-suave line-through" : "text-texto"}`}>
                                   {formatDayNumeric(o.date)} · <span className="first-letter:uppercase">{formatDayWeekday(o.date)}</span>
                                 </span>
-                                <span className={`w-24 ${o.cancelled ? "text-mute line-through" : "text-mute"}`}>{timeRange(o.startTime, o.endTime)}</span>
-                                {o.cancelled && <Tag tone="red">{occurrenceLabels.cancelled}</Tag>}
+                                <span className={`w-24 ${o.cancelled ? "text-texto-suave line-through" : "text-texto-suave"}`}>{timeRange(o.startTime, o.endTime)}</span>
+                                {o.cancelled && <Tag tone="erro">{occurrenceLabels.cancelled}</Tag>}
                                 {o.modified && <Tag>{occurrenceLabels.modified}</Tag>}
-                                {o.modified && o.title !== s.title && <span className="text-mute">“{o.title}”</span>}
+                                {o.modified && o.title !== s.title && <span className="text-texto-suave">“{o.title}”</span>}
                                 <span className="ml-auto flex items-center gap-6">
                                   <Link href={`/adm/eventos/${s.id}/ocorrencias/${o.date}`} className={linkClass}>
                                     Alterar
@@ -131,15 +131,15 @@ export default async function AdmPage({ searchParams }: PageProps<"/adm">) {
 
           {single.length > 0 && (
             <section className="mt-12">
-              <h2 className="eyebrow">Eventos únicos</h2>
-              <ul className="mt-6 divide-y divide-line border-y border-line">
+              <h2 className="rotulo">Eventos únicos</h2>
+              <ul className="mt-6 divide-y divide-linha border-y border-linha">
                 {single.map((e) => (
                   <li key={e.id} className="flex flex-col gap-4 py-6 md:flex-row md:items-center md:gap-8">
                     <div className="w-44 shrink-0 text-sm">
-                      <span className="block font-display text-xl text-bone">
+                      <span className="block font-display text-xl text-texto">
                         {formatDay(e.startDate)} · {formatHour(e.startTime)}
                       </span>
-                      <span className="block text-mute first-letter:uppercase">{formatDayWeekday(e.startDate)}</span>
+                      <span className="block text-texto-suave first-letter:uppercase">{formatDayWeekday(e.startDate)}</span>
                     </div>
                     <EventSummary event={e} />
                     <Actions id={e.id} month={month} />
@@ -161,8 +161,8 @@ const occurrenceHref = (o: Occurrence) => (o.freq === "none" ? `/adm/eventos/${o
 function PreviewNote({ enabled, hint, children }: { enabled: boolean; hint: string; children: React.ReactNode }) {
   return (
     <section className="mt-10">
-      <p className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-mute">
-        {!enabled && <span className="border border-line px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-mute">{adminViews.hidden}</span>}
+      <p className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-texto-suave">
+        {!enabled && <span className="border border-linha px-2.5 py-1 rotulo text-texto-suave">{adminViews.hidden}</span>}
         {hint}
       </p>
       {children}
@@ -170,14 +170,14 @@ function PreviewNote({ enabled, hint, children }: { enabled: boolean; hint: stri
   );
 }
 
-const linkClass = "link-underline pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bone/80 hover:text-bone";
+const linkClass = "link-sublinhado pb-1 rotulo";
 
 function EventSummary({ event }: { event: AgendaEvent }) {
   return (
     <div className="min-w-0 flex-1">
-      <span className="text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-gold-light">{categoryLabel(event.category)}</span>
-      <p className="mt-1 truncate text-lg text-bone">{event.title}</p>
-      {event.location && <p className="truncate text-sm text-mute">{event.location}</p>}
+      <span className="rotulo text-texto">{categoryLabel(event.category)}</span>
+      <p className="mt-1 truncate text-lg text-texto">{event.title}</p>
+      {event.location && <p className="truncate text-sm text-texto-suave">{event.location}</p>}
     </div>
   );
 }
@@ -193,13 +193,9 @@ function Actions({ id, month }: { id: string; month: string }) {
   );
 }
 
-function Tag({ children, tone = "gold" }: { children: React.ReactNode; tone?: "gold" | "red" }) {
+function Tag({ children, tone = "destaque" }: { children: React.ReactNode; tone?: "destaque" | "erro" }) {
   return (
-    <span
-      className={`border px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.22em] ${
-        tone === "red" ? "border-red-300/50 text-red-300" : "border-gold/60 text-gold-light"
-      }`}
-    >
+    <span className={`rotulo px-2 py-1 text-[0.66rem] ${tone === "erro" ? "border-2 border-erro text-erro" : "bg-amarelo"}`}>
       {children}
     </span>
   );

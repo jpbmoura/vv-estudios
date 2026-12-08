@@ -1,24 +1,54 @@
-import Image from "next/image";
 import Link from "next/link";
 
-export function Logo({ onClick }: { onClick?: () => void }) {
+export type LogoVariant = "escada" | "vertical" | "linha" | "monograma";
+export type Tinta = "vinho" | "creme";
+
+/** Proporções dos SVGs (viewBox) e larguras mínimas do DS */
+const spec: Record<LogoVariant, { file: string; ratio: number; min: number }> = {
+  escada: { file: "logo-escada", ratio: 434.7 / 213.4, min: 96 },
+  vertical: { file: "logo-vertical", ratio: 414.79 / 155.4, min: 110 },
+  linha: { file: "logo-uma-linha", ratio: 742.6 / 119, min: 140 },
+  monograma: { file: "monograma", ratio: 129.8 / 70, min: 32 },
+};
+
+type MarkProps = {
+  variant?: LogoVariant;
+  tinta?: Tinta;
+  /** largura em px; nunca abaixo do mínimo do DS */
+  width: number;
+  className?: string;
+  alt?: string;
+  priority?: boolean;
+};
+
+/**
+ * O logotipo em vetor (letras em curvas, redesenhadas do brandbook). Nunca remontar com texto vivo.
+ * Tinta vinho sobre creme, rosa, amarelo, lima e laranja; creme sobre vinho, azul e vermelho.
+ */
+export function LogoMark({ variant = "escada", tinta = "vinho", width, className = "", alt = "Vilela Vianna Estúdios", priority }: MarkProps) {
+  const s = spec[variant];
+  const w = Math.max(width, s.min);
   return (
-    <Link href="/" onClick={onClick} className="group flex items-center gap-3" aria-label="Vilela Vianna Estúdios, página inicial">
-      <span className="relative block h-10 w-11">
-        {/* PNG transparente gerado do JPEG original (scripts/prepare-images.mjs) */}
-        <Image
-          src="/images/logo.png"
-          alt=""
-          fill
-          sizes="44px"
-          priority
-          className="object-contain transition-transform duration-700 ease-curtain group-hover:scale-105"
-        />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.05rem] tracking-[0.02em] text-bone">Vilela Vianna</span>
-        <span className="mt-1 text-[0.58rem] font-medium uppercase tracking-[0.42em] text-gold-light">Estúdios</span>
-      </span>
+    // SVG estático e leve: <img> direto, sem passar pelo otimizador de imagens
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/brand/logos/${s.file}-${tinta}.svg`}
+      alt={alt}
+      width={w}
+      height={Math.round(w / s.ratio)}
+      className={`block h-auto ${className}`}
+      style={{ width: w }}
+      fetchPriority={priority ? "high" : undefined}
+      decoding="async"
+    />
+  );
+}
+
+/** Logo com link para a home (cabeçalho, rodapé) */
+export function Logo({ onClick, ...mark }: MarkProps & { onClick?: () => void }) {
+  return (
+    <Link href="/" onClick={onClick} aria-label="Vilela Vianna Estúdios, página inicial" className="block">
+      <LogoMark {...mark} alt="" />
     </Link>
   );
 }

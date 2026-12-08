@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { cancelOccurrence, restoreOccurrence } from "@/app/adm/actions";
 
-const cls = "cursor-pointer pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 disabled:opacity-60";
+const cls = "cursor-pointer pb-1 rotulo transition-colors duration-300 disabled:opacity-60";
 
 /** Cancelar uma data da série (dois cliques, como o DeleteButton) */
 export function CancelOccurrenceButton({ eventId, date, month }: { eventId: string; date: string; month: string }) {
@@ -19,7 +19,7 @@ export function CancelOccurrenceButton({ eventId, date, month }: { eventId: stri
 
   if (!confirming) {
     return (
-      <button type="button" onClick={() => setConfirming(true)} className={`${cls} link-underline text-mute hover:text-red-300`}>
+      <button type="button" onClick={() => setConfirming(true)} className={`${cls} link-sublinhado text-texto-suave hover:text-erro`}>
         Cancelar data
       </button>
     );
@@ -30,7 +30,7 @@ export function CancelOccurrenceButton({ eventId, date, month }: { eventId: stri
       type="button"
       disabled={pending}
       onClick={() => startTransition(() => cancelOccurrence(eventId, date, month))}
-      className={`${cls} text-red-300 hover:text-red-200`}
+      className={`${cls} text-erro hover:text-erro`}
     >
       {pending ? "Cancelando…" : "Confirmar cancelamento"}
     </button>
@@ -45,7 +45,7 @@ export function RestoreOccurrenceButton({ eventId, date, month }: { eventId: str
       type="button"
       disabled={pending}
       onClick={() => startTransition(() => restoreOccurrence(eventId, date, month))}
-      className={`${cls} link-underline text-gold-light hover:text-bone`}
+      className={`${cls} link-sublinhado`}
     >
       {pending ? "Restaurando…" : "Restaurar padrão"}
     </button>

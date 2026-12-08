@@ -2,7 +2,7 @@ export const produtora = {
   title: "A Produtora",
   intro: [
     "Como produtora, o Vilela Vianna Estúdios nasce com o propósito de desenvolver e produzir projetos teatrais que unam excelência artística, identidade e relevância.",
-    "Com o olhar voltado para textos potentes, atuações consistentes e processos criativos cuidadosos, queremos construir espetáculos que provoquem, emocionem e permaneçam com o público para além da sala de teatro.",
+    "Com o olhar voltado para ==textos potentes, atuações consistentes e processos criativos cuidadosos==, queremos construir espetáculos que provoquem, emocionem e permaneçam com o público para além da sala de teatro.",
     "Nesta fase inicial, concentramos nosso trabalho na pesquisa, no desenvolvimento e na estruturação de novos projetos, reunindo artistas e profissionais em torno de propostas que valorizem tanto a força do texto quanto a experiência do espectador.",
     "Mais do que colocar espetáculos em cartaz, queremos criar projetos com personalidade, rigor artístico e espaço para o encontro entre atores, criadores, histórias e público.",
   ],

@@ -12,7 +12,7 @@ const items = [
 export function AdminNav() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Módulos" className="flex items-center gap-6 text-[0.68rem] font-semibold uppercase tracking-[0.2em]">
+    <nav aria-label="Módulos" className="flex items-center gap-2">
       {items.map((item) => {
         const active = item.match(pathname);
         return (
@@ -20,7 +20,7 @@ export function AdminNav() {
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`border-b pb-1 transition-colors duration-500 ${active ? "border-gold text-gold-light" : "border-transparent text-mute hover:text-bone"}`}
+            className={`rotulo px-2.5 py-1.5 transition-colors duration-150 ${active ? "bg-amarelo" : "hover:bg-vinho/5"}`}
           >
             {item.label}
           </Link>

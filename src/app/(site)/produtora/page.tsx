@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { RevealImage } from "@/components/motion/RevealImage";
-import { RevealText } from "@/components/motion/RevealText";
+import { FotoColada } from "@/components/motion/FotoColada";
+import { Bloco } from "@/components/ui/Bloco";
 import { Button } from "@/components/ui/Button";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageHero } from "@/components/ui/PageHero";
-import { Paragraphs } from "@/components/ui/Rich";
+import { Recorte } from "@/components/ui/Recorte";
+import { Paragraphs, Rich } from "@/components/ui/Rich";
+import { Rotulo } from "@/components/ui/Rotulo";
+import { Titulo } from "@/components/ui/Titulo";
+import { fotos } from "@/content/brand";
 import { produtora } from "@/content/produtora";
 import { mailtoLink } from "@/content/site";
+import { ponto } from "@/lib/texto";
 
 export const metadata: Metadata = {
   title: produtora.title,
@@ -20,78 +24,95 @@ export default function ProdutoraPage() {
 
   return (
     <>
-      <PageHero eyebrow="Produção teatral" title={produtora.title}>
+      <PageHero cor="vermelho" rotulo="Produção teatral" title={ponto(produtora.title)} peca="chapeu-coco" pecaGiro={4}>
         <p>{first}</p>
       </PageHero>
 
-      <section className="container-page grid items-start gap-12 pb-24 md:grid-cols-12 md:gap-16 md:pb-36">
-        <RevealImage
-          src="/images/produtora-1.jpg"
-          alt="Ator de fraque em silhueta nos bastidores, iluminado por um refletor, com um candelabro aceso ao fundo"
-          sizes="(min-width: 768px) 60vw, 100vw"
-          priority
-          parallax={6}
-          className="aspect-[4/3] md:col-span-7"
+      <section className="container-page grid items-start gap-14 pt-36 pb-24 md:grid-cols-12 md:gap-16 md:pt-44 md:pb-32">
+        <FotoColada
+          src={fotos.cortina.src}
+          alt={fotos.cortina.alt}
+          sizes="(min-width: 768px) 35vw, 100vw"
+          giro={-2}
+          fita="ambas"
+          className="mx-auto w-full max-w-sm md:col-span-5"
         />
-        <FadeIn className="md:col-span-5 md:pt-8">
-          <Paragraphs items={rest} className="text-lg leading-relaxed text-bone/80" />
+        {/* Abertura em lead + marca-texto; o adesivo fica na margem, fora do texto */}
+        <div className="relative md:col-span-6 md:col-start-7 md:pt-16">
+          <Recorte
+            nome="reverencia"
+            tipo="adesivo"
+            decorativo
+            descola
+            giro={8}
+            sizes="140px"
+            className="mr-2 mb-4 ml-auto w-16 md:absolute md:-top-10 md:-right-4 md:mr-0 md:mb-0 md:w-32"
+          />
+          <FadeIn>
+            <p className="max-w-[34ch] text-lead font-bold">
+              <Rich text={rest[0]} />
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.15} className="mt-8 border-l-2 border-vinho pl-6 md:mt-10">
+            <Paragraphs items={rest.slice(1)} className="text-corpo" />
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Sua marca no teatro */}
+      <Bloco cor="laranja">
+        <div className="container-page grid items-center gap-14 py-24 md:grid-cols-12 md:gap-16 md:py-32">
+          <div className="order-2 md:order-1 md:col-span-6">
+            <FadeIn>
+              <Rotulo numero={1}>Patrocínio e parcerias</Rotulo>
+            </FadeIn>
+            <Titulo serif={ponto(produtora.brand.title)} className="mt-6" />
+            <FadeIn delay={0.2} className="mt-8">
+              <Paragraphs items={produtora.brand.body} className="text-corpo" />
+            </FadeIn>
+            <FadeIn delay={0.3} className="mt-10">
+              <Button href={mailtoLink("Parceria com o Vilela Vianna Estúdios")}>{produtora.brand.cta}</Button>
+            </FadeIn>
+          </div>
+          <FotoColada
+            src={fotos["chapeu-vermelho"].src}
+            alt={fotos["chapeu-vermelho"].alt}
+            sizes="(min-width: 768px) 35vw, 100vw"
+            giro={2}
+            fita="esquerda"
+            className="order-1 mx-auto w-full max-w-sm md:order-2 md:col-span-5 md:col-start-8"
+          />
+        </div>
+      </Bloco>
+
+      {/* Novos talentos */}
+      <section className="container-page relative grid gap-12 py-24 md:grid-cols-12 md:py-32">
+        <div className="md:col-span-6">
+          <FadeIn>
+            <Rotulo numero={2}>Novos talentos</Rotulo>
+          </FadeIn>
+          <Titulo size="s" serif={produtora.talents.title} className="mt-6" />
+          <Recorte
+            nome="claquete"
+            tipo="adesivo"
+            decorativo
+            descola
+            giro={-8}
+            sizes="220px"
+            className="mt-10 hidden w-52 md:block"
+          />
+        </div>
+        <FadeIn delay={0.2} className="md:col-span-5 md:col-start-8">
+          <Paragraphs items={produtora.talents.body} className="text-corpo" />
+          <div className="mt-10">
+            <Button href={mailtoLink("Portfólio para o Vilela Vianna Estúdios")} variant="outline">
+              {produtora.talents.cta}
+            </Button>
+          </div>
         </FadeIn>
       </section>
 
-      <div aria-hidden className="container-page">
-        <div className="border-t border-line" />
-      </div>
-
-      {/* Sua marca no teatro */}
-      <section className="container-page grid items-center gap-12 py-28 md:grid-cols-12 md:gap-16 md:py-40">
-        <div className="order-2 md:order-1 md:col-span-5">
-          <FadeIn>
-            <Eyebrow>Patrocínio e parcerias</Eyebrow>
-          </FadeIn>
-          <RevealText text={produtora.brand.title} className="mt-8 font-display text-title" />
-          <FadeIn delay={0.2} className="mt-10">
-            <Paragraphs items={produtora.brand.body} className="text-lg leading-relaxed text-bone/80" />
-          </FadeIn>
-          <FadeIn delay={0.3} className="mt-10">
-            <Button href={mailtoLink("Parceria com o Vilela Vianna Estúdios")}>{produtora.brand.cta}</Button>
-          </FadeIn>
-        </div>
-        <RevealImage
-          src="/images/produtora-2.jpg"
-          alt="Casal em figurino de época de mãos dadas no palco, entre candelabros acesos"
-          sizes="(min-width: 768px) 55vw, 100vw"
-          parallax={6}
-          className="order-1 aspect-[4/3] md:order-2 md:col-span-7"
-        />
-      </section>
-
-      {/* Novos talentos */}
-      <section className="container-page pb-28 md:pb-40">
-        <div className="relative overflow-hidden border border-line bg-ink-2 px-6 py-16 md:px-16 md:py-24">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-[radial-gradient(circle,rgb(184_134_47/0.14),transparent_65%)]"
-          />
-          <div className="relative grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-6">
-              <FadeIn>
-                <Eyebrow>Novos talentos</Eyebrow>
-              </FadeIn>
-              <RevealText text={produtora.talents.title} className="mt-8 font-display text-[clamp(1.9rem,1.4rem+1.9vw,3.2rem)] leading-[1.12]" />
-            </div>
-            <FadeIn delay={0.2} className="md:col-span-5 md:col-start-8">
-              <Paragraphs items={produtora.talents.body} className="text-lg leading-relaxed text-bone/80" />
-              <div className="mt-10">
-                <Button href={mailtoLink("Portfólio para o Vilela Vianna Estúdios")} variant="outline">
-                  {produtora.talents.cta}
-                </Button>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
-      <CtaBand eyebrow="Na escola" title="Quer estar no palco? Comece pelas nossas aulas." />
+      <CtaBand cor="rosa" eyebrow="Na escola" title="Quer estar no palco? Comece pelas nossas aulas." peca="microfone-2" />
     </>
   );
 }

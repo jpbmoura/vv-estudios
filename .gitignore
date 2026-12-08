@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# originais da marca (ficam no Drive; gerados em public/brand/ por scripts/prepare-brand.mjs)
+/VV-logos/
+/VV-imagens-da-marca/
+/*.pdf

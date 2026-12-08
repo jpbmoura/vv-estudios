@@ -46,19 +46,16 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
 
   return (
     <>
-      <PageHero eyebrow={agenda.eyebrow} title={agenda.title}>
+      <PageHero cor="azul" rotulo={agenda.eyebrow} title={agenda.title} peca="claquete-2" pecaGiro={6}>
         <p>{agenda.lead}</p>
       </PageHero>
 
-      <section className="container-page pb-28 md:pb-40">
-        <FadeIn hero delay={0.6} className="mb-10 flex items-end justify-between gap-6">
-          <h2 className="font-display text-title">
-            <span className="italic text-gold-light capitalize">{formatMonthName(month)}</span>{" "}
-            <span className="text-bone/40">{year}</span>
+      <section className="container-page pt-36 pb-24 md:pt-44 md:pb-32">
+        <FadeIn className="mb-8 flex items-end justify-between gap-6">
+          <h2 className="font-display text-display-m">
+            <span className="capitalize">{formatMonthName(month)}</span> <span className="text-vinho/45">{year}</span>
           </h2>
-          {month === current && (
-            <span className="hidden pb-3 text-[0.66rem] font-medium uppercase tracking-[0.28em] text-mute sm:block">Este mês</span>
-          )}
+          {month === current && <span className="rotulo hidden bg-amarelo px-2 py-1 sm:block">Este mês</span>}
         </FadeIn>
 
         <MonthNav month={month} current={current} basePath="/agenda" max={max} />
@@ -71,11 +68,11 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
             <EventList occurrences={occurrences} now={new Date()} className="md:hidden" />
           </>
         ) : (
-          <div className="flex flex-col items-center border-b border-line py-24 text-center md:py-32">
-            <p className="font-display text-3xl italic text-bone/90 md:text-4xl">
+          <div className="flex flex-col items-center border-b-2 border-vinho py-20 text-center md:py-28">
+            <p className="font-display text-display-s">
               {failed ? "Não foi possível carregar a agenda agora." : agenda.empty.title}
             </p>
-            <p className="mt-6 max-w-md text-mute">{failed ? "Tente novamente em alguns instantes." : agenda.empty.body}</p>
+            <p className="mt-6 max-w-md text-corpo">{failed ? "Tente novamente em alguns instantes." : agenda.empty.body}</p>
             {!failed && (
               <div className="mt-10">
                 <Button href={whatsappLink("Olá! Gostaria de saber da programação do Vilela Vianna Estúdios.")} variant="outline">
@@ -87,7 +84,7 @@ export default async function AgendaPage({ searchParams }: PageProps<"/agenda">)
         )}
       </section>
 
-      <CtaBand />
+      <CtaBand cor="lima" peca="aplauso" />
     </>
   );
 }

@@ -2,7 +2,7 @@ export const escola = {
   title: "A Escola",
   intro: [
     "O Vilela Vianna Estúdios parte de uma ideia fundamental: cada ator precisa construir a sua própria caixa de ferramentas. Nenhuma técnica, sozinha, funciona para todos os papéis, tempos de preparação, personagens, cenas ou monólogos.",
-    "Por isso, mais do que dominar diferentes técnicas, um ator bem preparado precisa conhecer a si mesmo, experimentar possibilidades e entender o que funciona (ou não) para ele em cada processo. É essa autonomia que o deixa pronto para os diferentes desafios do ofício.",
+    "Por isso, mais do que dominar diferentes técnicas, um ator bem preparado precisa ==conhecer a si mesmo==, experimentar possibilidades e entender o que funciona (ou não) para ele em cada processo. É essa autonomia que o deixa pronto para os diferentes desafios do ofício.",
   ],
   offerTitle: "O que você pode encontrar conosco",
   classes: [

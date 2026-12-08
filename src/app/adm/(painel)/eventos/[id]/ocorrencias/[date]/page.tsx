@@ -19,22 +19,22 @@ export default async function OcorrenciaPage({ params }: PageProps<"/adm/eventos
 
   return (
     <>
-      <span className="eyebrow">Alterar uma data</span>
-      <h1 className="mt-4 font-display text-title">
-        <span className="italic text-gold-light">{formatDay(date)}</span> <span className="text-bone/40">{formatDayWeekday(date)}</span>
+      <span className="rotulo">Alterar uma data</span>
+      <h1 className="mt-4 font-display text-display-m">
+        <span className="font-display">{formatDay(date)}</span> <span className="text-texto">{formatDayWeekday(date)}</span>
       </h1>
-      <p className="mt-4 text-mute">
+      <p className="mt-4 text-texto-suave">
         {series.title} · {describeRecurrence(series)} · {timeRange(series.startTime, series.endTime)}
       </p>
 
-      <div className="mt-8 mb-12 flex flex-wrap items-center gap-6 border-y border-line py-5">
+      <div className="mt-8 mb-12 flex flex-wrap items-center gap-6 border-y border-linha py-5">
         {occurrence.cancelled ? (
-          <span className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-red-300">{occurrenceLabels.cancelled}</span>
+          <span className="rotulo text-erro">{occurrenceLabels.cancelled}</span>
         ) : (
           <CancelOccurrenceButton eventId={id} date={date} month={month} />
         )}
         {exception && <RestoreOccurrenceButton eventId={id} date={date} month={month} />}
-        <p className="text-sm text-mute">O que ficar igual ao padrão continua acompanhando a série.</p>
+        <p className="text-sm text-texto-suave">O que ficar igual ao padrão continua acompanhando a série.</p>
       </div>
 
       <OccurrenceForm

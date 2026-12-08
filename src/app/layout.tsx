@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Manrope } from "next/font/google";
+import { Abril_Fatface, Special_Gothic } from "next/font/google";
 import { introScript } from "@/components/layout/Intro";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+const abril = Abril_Fatface({
+  variable: "--font-abril",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Variável: cobre os pesos 400, 500 e 700 do DS num arquivo só
+const gothic = Special_Gothic({
+  variable: "--font-gothic",
   subsets: ["latin"],
   display: "swap",
 });
@@ -28,13 +29,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: site.name,
-    images: [{ url: "/images/hero.jpg", width: 1920, height: 1280, alt: "Alunos em roda num palco de teatro com cortina vermelha" }],
+    images: [{ url: "/brand/og.jpg", width: 1200, height: 630, alt: "Vilela Vianna Estúdios: logo colado com fita azul sobre papel rosa, ao lado do busto de Davi fazendo bola de chiclete" }],
   },
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#ff8ae6",
 };
 
 const jsonLd = {
@@ -42,7 +43,7 @@ const jsonLd = {
   "@type": ["EducationalOrganization", "PerformingArtsTheater"],
   name: site.name,
   url: site.url,
-  logo: `${site.url}/images/logo-full.png`,
+  logo: `${site.url}/brand/logos/logo-escada-vinho.svg`,
   image: `${site.url}/images/fachada.png`,
   email: site.email,
   telephone: "+55 41 98809-7186",
@@ -59,7 +60,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${bodoni.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${abril.variable} ${gothic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

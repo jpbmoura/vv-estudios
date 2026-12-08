@@ -1,20 +1,38 @@
-import Image from "next/image";
 import Link from "next/link";
 import { HomeHero } from "@/components/home/HomeHero";
 import { UpcomingEvents } from "@/components/home/UpcomingEvents";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { RevealImage } from "@/components/motion/RevealImage";
-import { RevealText } from "@/components/motion/RevealText";
+import { FotoColada } from "@/components/motion/FotoColada";
+import { ParceirosFaixa } from "@/components/parcerias/ParceirosFaixa";
+import { Bloco } from "@/components/ui/Bloco";
 import { Arrow, Button } from "@/components/ui/Button";
 import { ContactList } from "@/components/ui/ContactList";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Recorte } from "@/components/ui/Recorte";
 import { Rich } from "@/components/ui/Rich";
+import { Rotulo } from "@/components/ui/Rotulo";
+import { Titulo } from "@/components/ui/Titulo";
+import type { Peca } from "@/content/brand";
+import { fotos } from "@/content/brand";
 import { contato } from "@/content/contato";
 import { home } from "@/content/home";
 import { whatsappLink } from "@/content/site";
+import type { Cor } from "@/content/theme";
+import { blocoClasses } from "@/content/theme";
 
 // Estática, mas refeita a cada 10 min (e na hora, quando o /adm altera a agenda) por causa dos próximos eventos
 export const revalidate = 600;
+
+/** A "caixa de ferramentas" do ator, em adesivos */
+const ferramentas: { nome: Peca; giro: number }[] = [
+  { nome: "microfone", giro: -8 },
+  { nome: "sapatilha", giro: 6 },
+  { nome: "sapateado", giro: -4 },
+  { nome: "batuta", giro: 10 },
+  { nome: "claquete", giro: -6 },
+  { nome: "halter", giro: 5 },
+];
+
+const pilarCor: Cor[] = ["lima", "laranja", "amarelo"];
 
 export default function HomePage() {
   return (
@@ -22,129 +40,155 @@ export default function HomePage() {
       <HomeHero />
 
       {/* Apresentação */}
-      <section className="container-page py-28 text-center md:py-44">
-        <FadeIn className="mx-auto mb-12 h-16 w-24 md:h-20 md:w-32" y={10}>
-          <div className="relative h-full w-full">
-            <Image src="/images/logo.png" alt="" fill sizes="128px" className="object-contain" />
-          </div>
-        </FadeIn>
-        <RevealText text={home.intro.title} className="mx-auto max-w-4xl font-display text-title" />
-        <FadeIn delay={0.3}>
-          <p className="mx-auto mt-10 max-w-2xl font-display text-lead italic text-gold-light">{home.intro.body}</p>
-        </FadeIn>
+      <section className="container-page relative pt-36 pb-24 md:pt-40 md:pb-32">
+        <div className="max-w-4xl">
+          <FadeIn y={10}>
+            <Rotulo numero={1}>Um novo espaço</Rotulo>
+          </FadeIn>
+          <Titulo sans={home.intro.title.sans} serif={home.intro.title.serif} className="mt-6" />
+          <FadeIn delay={0.25}>
+            <p className="mt-8 max-w-2xl text-lead">{home.intro.body}</p>
+          </FadeIn>
+        </div>
+        <Recorte
+          nome="mao-munhequeira"
+          tipo="adesivo"
+          decorativo
+          descola
+          giro={12}
+          delay={0.2}
+          sizes="180px"
+          className="absolute right-[6%] bottom-10 hidden w-36 lg:block xl:w-44"
+        />
       </section>
 
       {/* Escola + produtora */}
-      <section className="container-page grid items-center gap-12 pb-28 md:grid-cols-12 md:gap-16 md:pb-44">
-        <RevealImage
-          src="/images/home-2.jpg"
-          alt="Ensaio no palco: um ator entrega o roteiro a uma atriz enquanto o diretor observa"
-          sizes="(min-width: 768px) 58vw, 100vw"
-          parallax={6}
-          className="aspect-[4/3] md:col-span-7"
-        />
-        <div className="md:col-span-5">
-          <FadeIn>
-            <Eyebrow>{home.about.eyebrow}</Eyebrow>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <p className="mt-8 font-display text-[clamp(1.5rem,1.2rem+1.1vw,2.2rem)] leading-snug">
-              <Rich text={home.about.body} />
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.3} className="mt-10 flex flex-wrap gap-x-8 gap-y-4">
-            <Button href="/escola" variant="text">
-              Conheça a escola
-            </Button>
-            <Button href="/produtora" variant="text">
-              Conheça a produtora
-            </Button>
-          </FadeIn>
+      <Bloco cor="amarelo">
+        <div className="container-page grid items-center gap-14 py-24 md:grid-cols-12 md:gap-16 md:py-32">
+          <FotoColada
+            src={fotos["sapateado-madeira"].src}
+            alt={fotos["sapateado-madeira"].alt}
+            sizes="(min-width: 768px) 40vw, 100vw"
+            giro={-2}
+            fita="direita"
+            className="mx-auto w-full max-w-md md:col-span-5"
+          />
+          <div className="md:col-span-6 md:col-start-7">
+            <FadeIn>
+              <Rotulo numero={2}>{home.about.eyebrow}</Rotulo>
+            </FadeIn>
+            <FadeIn delay={0.15}>
+              <p className="mt-6 font-sans text-[clamp(1.4rem,1.15rem+1vw,2rem)] leading-snug font-bold">
+                <Rich text={home.about.body} />
+              </p>
+            </FadeIn>
+            <FadeIn delay={0.3} className="mt-10 flex flex-wrap gap-4">
+              <Button href="/escola">Conheça a escola</Button>
+              <Button href="/produtora" variant="outline">
+                Conheça a produtora
+              </Button>
+            </FadeIn>
+          </div>
         </div>
-      </section>
+      </Bloco>
 
       {/* O instrumento do ator */}
-      <section className="border-y border-line bg-ink-2">
-        <div className="container-page grid gap-14 py-28 md:grid-cols-12 md:gap-16 md:py-40">
-          <div className="md:col-span-5">
-            <div className="md:sticky md:top-32">
-              <FadeIn>
-                <Eyebrow>{home.instrument.eyebrow}</Eyebrow>
-              </FadeIn>
-              <RevealText text={home.instrument.lead} className="mt-8 font-display text-[clamp(1.8rem,1.3rem+1.8vw,3rem)] leading-[1.15]" />
-              <FadeIn delay={0.2}>
-                <p className="mt-8 text-lg text-mute">{home.instrument.listIntro}</p>
-              </FadeIn>
-            </div>
+      <section className="container-page grid gap-14 py-24 md:grid-cols-12 md:gap-16 md:py-32">
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-28">
+            <FadeIn>
+              <Rotulo numero={3}>{home.instrument.eyebrow}</Rotulo>
+            </FadeIn>
+            <Titulo size="s" serif={home.instrument.lead} className="mt-6" />
+            <FadeIn delay={0.2}>
+              <p className="mt-8 text-corpo font-bold">{home.instrument.listIntro}</p>
+            </FadeIn>
+            <ul aria-hidden className="mt-10 hidden grid-cols-3 gap-4 md:grid">
+              {ferramentas.map((f, i) => (
+                <li key={f.nome}>
+                  <Recorte nome={f.nome} tipo="adesivo" decorativo descola giro={f.giro} delay={i * 0.06} sizes="120px" />
+                </li>
+              ))}
+            </ul>
           </div>
-          <ol className="md:col-span-6 md:col-start-7">
-            {home.instrument.items.map((item, i) => (
-              <FadeIn as="li" key={item} delay={0.04 * i} y={16} className="flex items-baseline gap-6 border-b border-line py-6 first:border-t">
-                <span className="w-8 shrink-0 font-display text-sm italic text-gold">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg leading-relaxed text-bone/90 md:text-xl">
-                  <Rich text={item} />
-                </span>
-              </FadeIn>
-            ))}
-          </ol>
         </div>
+        <ol className="md:col-span-6 md:col-start-7">
+          {home.instrument.items.map((item, i) => (
+            <FadeIn as="li" key={item} delay={0.03 * i} y={10} className="flex items-baseline gap-5 border-b-2 border-vinho py-5 first:border-t-2">
+              <span className="w-9 shrink-0 font-display text-xl leading-none">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-corpo md:text-xl">
+                <Rich text={item} />
+              </span>
+            </FadeIn>
+          ))}
+        </ol>
       </section>
 
       <UpcomingEvents />
 
       {/* Caminhos */}
-      <section className="container-page py-28 md:py-40">
-        <div className="grid gap-6 md:grid-cols-3 md:gap-8">
-          {home.pillars.map((p, i) => (
-            <FadeIn key={p.href} delay={i * 0.12}>
-              <Link href={p.href} className="group block">
-                <div className="relative aspect-[3/4] overflow-hidden bg-ink-3">
-                  <Image
-                    src={p.image}
-                    alt={p.alt}
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover opacity-80 transition-[transform,opacity] duration-[1.4s] ease-curtain group-hover:scale-105 group-hover:opacity-100"
+      <Bloco cor="vinho">
+        <div className="container-page py-24 md:py-32">
+          <FadeIn>
+            <Rotulo numero={4} className="text-amarelo">
+              Caminhos
+            </Rotulo>
+          </FadeIn>
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {home.pillars.map((p, i) => (
+              <FadeIn key={p.href} delay={i * 0.1}>
+                <Link
+                  href={p.href}
+                  className={`descola group relative flex h-full min-h-[26rem] flex-col overflow-hidden p-7 shadow-[6px_8px_0_rgb(0_0_0/0.35)] md:p-8 ${blocoClasses[pilarCor[i]]}`}
+                  style={{ "--descola-giro": i % 2 ? "1.2deg" : "-1.2deg" } as React.CSSProperties}
+                >
+                  <span aria-hidden className="papel" />
+                  <span className="relative font-display text-xl leading-none">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="relative mt-4 font-display text-display-s">{p.label}.</h2>
+                  <p className="relative z-10 mt-3 max-w-[18ch] text-corpo sm:max-w-[24ch]">{p.text}</p>
+                  <span className="rotulo relative mt-6 inline-flex items-center gap-2">
+                    Saiba mais <Arrow />
+                  </span>
+                  <Recorte
+                    nome={p.peca}
+                    decorativo
+                    giro={i % 2 ? 8 : -8}
+                    delay={0.15 + i * 0.1}
+                    sizes="200px"
+                    className="pointer-events-none absolute -right-6 -bottom-8 w-32 sm:w-40 md:w-44"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 md:p-8">
-                    <span className="font-display text-sm italic text-gold-light">{String(i + 1).padStart(2, "0")}</span>
-                    <h2 className="mt-2 font-display text-3xl md:text-4xl">{p.label}</h2>
-                    <p className="mt-3 max-w-xs text-sm leading-relaxed text-bone/75">{p.text}</p>
-                    <span className="mt-6 inline-flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-gold-light">
-                      Saiba mais <Arrow />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </FadeIn>
-          ))}
+                </Link>
+              </FadeIn>
+            ))}
+          </div>
         </div>
-      </section>
+      </Bloco>
+
+      <ParceirosFaixa />
 
       {/* Visite */}
-      <section className="border-t border-line">
-        <div className="container-page grid gap-14 py-28 md:grid-cols-12 md:gap-16 md:py-40">
-          <div className="flex flex-col justify-center md:col-span-6">
-            <FadeIn>
-              <Eyebrow>Contato</Eyebrow>
-            </FadeIn>
-            <RevealText text="Venha nos conhecer." className="mt-8 font-display text-title" />
-            <FadeIn delay={0.2} className="mt-12">
-              <ContactList />
-            </FadeIn>
-            <FadeIn delay={0.3} className="mt-12">
-              <Button href={whatsappLink("Olá! Gostaria de agendar uma aula no Vilela Vianna Estúdios.")}>Agende sua aula</Button>
-            </FadeIn>
-          </div>
-          <RevealImage
-            src="/images/fachada.png"
-            alt={contato.facadeAlt}
-            sizes="(min-width: 768px) 40vw, 100vw"
-            // Sem parallax: a ampliação que ele exige cortaria o letreiro "VILELA VIANNA" na borda
-            className="aspect-[3/4] md:col-span-5 md:col-start-8"
-          />
+      <section className="container-page grid gap-14 py-24 md:grid-cols-12 md:gap-16 md:py-32">
+        <div className="flex flex-col justify-center md:col-span-6">
+          <FadeIn>
+            <Rotulo numero={5}>Contato</Rotulo>
+          </FadeIn>
+          <Titulo serif="Venha nos conhecer." className="mt-6" />
+          <FadeIn delay={0.2} className="mt-10">
+            <ContactList />
+          </FadeIn>
+          <FadeIn delay={0.3} className="mt-10">
+            <Button href={whatsappLink("Olá! Gostaria de agendar uma aula no Vilela Vianna Estúdios.")}>Agende sua aula</Button>
+          </FadeIn>
         </div>
+        <FotoColada
+          src="/images/fachada.png"
+          alt={contato.facadeAlt}
+          sizes="(min-width: 768px) 40vw, 100vw"
+          moldura
+          fita="ambas"
+          giro={1.5}
+          className="mx-auto w-full max-w-md md:col-span-5 md:col-start-8"
+        />
       </section>
     </>
   );

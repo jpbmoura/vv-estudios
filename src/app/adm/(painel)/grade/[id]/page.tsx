@@ -9,8 +9,8 @@ export default async function EditarAulaPage({ params }: PageProps<"/adm/grade/[
 
   return (
     <>
-      <span className="eyebrow">Editar aula</span>
-      <h1 className="mt-4 mb-12 font-display text-title">{schoolClass.title}</h1>
+      <span className="rotulo">Editar aula</span>
+      <h1 className="mt-4 mb-12 font-display text-display-m">{schoolClass.title}</h1>
       <ClassForm
         id={schoolClass.id}
         initial={{

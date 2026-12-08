@@ -103,12 +103,12 @@ function ClassFormFields({ id, values, state, action, pending }: FieldsProps) {
         </label>
       </div>
 
-      <p className="text-sm text-mute md:col-span-2">
+      <p className="text-sm text-texto-suave md:col-span-2">
         Desmarque “No ar” para pausar a turma: ela some da página da Escola e continua aqui para ser reativada.
       </p>
 
       {state.message && (
-        <p role="alert" className="text-sm text-red-300 md:col-span-2">
+        <p role="alert" className="text-sm text-erro md:col-span-2">
           {state.message}
         </p>
       )}
@@ -117,7 +117,7 @@ function ClassFormFields({ id, values, state, action, pending }: FieldsProps) {
         <button type="submit" disabled={pending} className={buttonClass("solid", "cursor-pointer disabled:opacity-60")}>
           <span className="relative">{pending ? "Salvando…" : id ? "Salvar alterações" : "Cadastrar aula"}</span>
         </button>
-        <Link href="/adm/grade" className="link-underline pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-bone/70 hover:text-bone">
+        <Link href="/adm/grade" className="link-sublinhado pb-1 rotulo">
           Cancelar
         </Link>
       </div>

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
+import { LogoMark } from "@/components/layout/Logo";
 import { AdminNav } from "@/components/adm/AdminNav";
 import { requireAdmin } from "@/lib/auth";
 import { getAgendaEnabledFresh, getGradeEnabledFresh } from "@/lib/settings";
 import { logout } from "../actions";
 
-const siteLink = "link-underline pb-1 text-bone/70 hover:text-bone";
+const siteLink = "link-sublinhado";
 
 export default async function PainelLayout({ children }: { children: React.ReactNode }) {
   await requireAdmin();
@@ -13,21 +13,16 @@ export default async function PainelLayout({ children }: { children: React.React
 
   return (
     <>
-      <header className="border-b border-line">
+      <header className="border-b-2 border-vinho">
         <div className="container-page flex min-h-16 flex-wrap items-center justify-between gap-x-10 gap-y-3 py-3">
           <div className="flex flex-wrap items-center gap-x-10 gap-y-3">
             <Link href="/adm" className="flex items-center gap-3">
-              <span className="relative block h-8 w-9">
-                <Image src="/images/logo.png" alt="" fill sizes="36px" className="object-contain" />
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-[0.95rem] text-bone">Vilela Vianna</span>
-                <span className="mt-1 text-[0.55rem] font-medium uppercase tracking-[0.42em] text-gold-light">Painel</span>
-              </span>
+              <LogoMark variant="linha" width={150} alt="Vilela Vianna Estúdios" />
+              <span className="rotulo bg-vinho px-2 py-1 text-creme">Painel</span>
             </Link>
             <AdminNav />
           </div>
-          <div className="flex items-center gap-6 text-[0.68rem] font-medium uppercase tracking-[0.2em]">
+          <div className="rotulo flex items-center gap-6">
             {agendaEnabled && (
               <Link href="/agenda" target="_blank" className={siteLink}>
                 Ver agenda
@@ -39,7 +34,7 @@ export default async function PainelLayout({ children }: { children: React.React
               </Link>
             )}
             <form action={logout}>
-              <button type="submit" className="link-underline cursor-pointer pb-1 uppercase text-gold-light hover:text-bone">
+              <button type="submit" className="link-sublinhado rotulo cursor-pointer">
                 Sair
               </button>
             </form>

@@ -1,13 +1,12 @@
-import { site } from "./site";
-
 export const home = {
   hero: {
     eyebrow: "Vilela Vianna Estúdios",
-    headline: site.tagline,
+    /** a tagline em duas vozes: Special Gothic Bold + fecho em Abril */
+    headline: { sans: "Histórias começam muito antes de a cortina", serif: "se abrir." },
     sub: "Escola de atuação, produtora teatral e espaço para locação. Para quem está começando e para quem já vive do ofício.",
   },
   intro: {
-    title: "O Vilela Vianna Estúdios tem orgulho de apresentar seu novo espaço.",
+    title: { sans: "O Vilela Vianna Estúdios tem orgulho de", serif: "apresentar seu novo espaço." },
     body: "Um lugar onde a imaginação ganha vida, histórias são contadas e pessoas se emocionam.",
   },
   about: {
@@ -36,22 +35,19 @@ export const home = {
       href: "/escola",
       label: "A Escola",
       text: "Técnicas, câmera, corpo e voz, cenas, improviso e teatro musical.",
-      image: "/images/escola.jpg",
-      alt: "Alunos sentados em roda num palco escuro, com roteiros nas mãos, ouvindo o professor",
+      peca: "enquadramento",
     },
     {
       href: "/produtora",
       label: "A Produtora",
       text: "Projetos teatrais com excelência artística, identidade e relevância.",
-      image: "/images/produtora-2.jpg",
-      alt: "Casal em figurino de época de mãos dadas no palco, entre candelabros acesos",
+      peca: "chapeu-coco",
     },
     {
       href: "/planos",
       label: "Nossos Planos",
       text: "Aulas avulsas, pacotes mensais, aulas particulares e locação do espaço.",
-      image: "/images/produtora-1.jpg",
-      alt: "Ator de fraque em silhueta nos bastidores, iluminado por um refletor",
+      peca: "halter",
     },
   ],
 } as const;

@@ -20,15 +20,15 @@ export function MonthCalendar({ month, occurrences, className = "", hrefFor }: P
 
   return (
     <div className={className}>
-      <div className="grid grid-cols-7 border-b border-line">
+      <div className="grid grid-cols-7 border-b-2 border-vinho">
         {weekdayShort.map((d) => (
-          <span key={d} className="px-3 py-4 text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-gold-light">
+          <span key={d} className="rotulo px-3 py-4">
             {d}
           </span>
         ))}
       </div>
 
-      <ol className="grid grid-cols-7 border-l border-line">
+      <ol className="grid grid-cols-7 border-l border-linha">
         {monthWeeks(month)
           .flat()
           .map(({ date, inMonth }) => {
@@ -39,12 +39,12 @@ export function MonthCalendar({ month, occurrences, className = "", hrefFor }: P
               <li
                 key={date}
                 aria-hidden={!inMonth || undefined}
-                className={`relative min-h-36 border-r border-b border-line p-3 ${inMonth ? "" : "bg-ink-2/50"} ${
-                  isToday ? "outline outline-1 -outline-offset-1 outline-gold" : ""
+                className={`relative min-h-36 border-r border-b border-linha p-3 ${inMonth ? "" : "bg-vinho/5"} ${
+                  isToday ? "outline-2 -outline-offset-2 outline-vinho" : ""
                 }`}
               >
                 <span
-                  className={`font-display text-2xl leading-none ${!inMonth ? "text-bone/15" : past ? "text-bone/40" : isToday ? "italic text-gold-light" : "text-bone"}`}
+                  className={`inline-block font-display text-2xl leading-none ${!inMonth ? "text-vinho/20" : past ? "text-vinho/45" : isToday ? "bg-amarelo px-1.5 py-0.5" : ""}`}
                 >
                   {Number(date.slice(8, 10))}
                 </span>
@@ -53,21 +53,21 @@ export function MonthCalendar({ month, occurrences, className = "", hrefFor }: P
                     {items.map((o) => {
                       const content = (
                         <>
-                          <span className={`block font-semibold tracking-[0.08em] ${o.cancelled ? "text-mute line-through" : "text-gold-light"}`}>
+                          <span className={`block font-bold ${o.cancelled ? "text-texto-suave line-through" : ""}`}>
                             {formatHour(o.startTime)}
                             {o.cancelled && <span className="sr-only"> ({occurrenceLabels.cancelled})</span>}
                           </span>
-                          <span className={`line-clamp-2 ${o.cancelled ? "text-mute line-through" : "text-bone/90"}`}>{o.title}</span>
+                          <span className={`line-clamp-2 ${o.cancelled ? "text-texto-suave line-through" : ""}`}>{o.title}</span>
                         </>
                       );
                       return (
-                        <li key={o.key} title={`${o.title} · ${categoryLabel(o.category)}${o.cancelled ? ` · ${occurrenceLabels.cancelled}` : ""}`} className="border-l border-gold/60 text-xs leading-snug">
+                        <li key={o.key} title={`${o.title} · ${categoryLabel(o.category)}${o.cancelled ? ` · ${occurrenceLabels.cancelled}` : ""}`} className="border-l-4 border-amarelo bg-amarelo/25 text-xs leading-snug">
                           {hrefFor ? (
-                            <Link href={hrefFor(o)} className="block py-0.5 pl-2 transition-colors duration-500 ease-curtain hover:bg-ink-3">
+                            <Link href={hrefFor(o)} className="block py-0.5 pl-2 transition-colors duration-150 hover:bg-amarelo">
                               {content}
                             </Link>
                           ) : (
-                            <div className="pl-2">{content}</div>
+                            <div className="py-0.5 pl-2">{content}</div>
                           )}
                         </li>
                       );

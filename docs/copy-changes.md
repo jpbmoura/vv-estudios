@@ -21,7 +21,7 @@ Todo o texto do site fica em `src/content/*.ts`. Para reverter qualquer trecho, 
 - **"Pacote de 05 aulas"** virou **"Pacote de 5 aulas"**, e **"Pacote ilimitado"** virou **"Pacote Ilimitado"**, para padronizar os títulos.
 - **"Locação do Espaço por hora"** virou **"Locação do Espaço"**. O "por hora" passou para junto do preço.
 - **O que saiu:** "Desenvolvido por Webnode", "Crie seu site grátis!" e o banner de cookies. O site novo não usa cookies.
-- **Crédito das fotos:** "Images provided by Pexels" virou "Imagens de palco: cottonbro studio / Pexels".
+- **Crédito das fotos:** saiu na nova identidade (dez/2026), junto com as fotos do Pexels. As imagens agora são da marca.
 
 ## Trechos reescritos (principais)
 
@@ -108,3 +108,36 @@ O site antigo não tinha nenhum botão. Estes textos curtos foram criados para o
   - "Venha nos conhecer." (home)
 - **Planos:** "Planos mensais", "Mais formas de estar no Estúdio", "Todas as aulas em grupo têm 3 horas", e "Sob avaliação" no lugar do preço da Bolsa de Estudos.
 - **Página 404:** "A cortina ainda não abriu aqui."
+
+## Nova identidade visual (dez/2026)
+
+O texto foi mantido. Só mudou o que o layout novo exige:
+
+- **Títulos com ponto final.** O brandbook fecha todo título em Abril com ponto ("A Escola." e "Nossos Planos."). O ponto é acrescentado na renderização (`ponto()` em `src/lib/texto.ts`), não na copy.
+- **Títulos em duas vozes.** Alguns títulos foram partidos entre Special Gothic Bold e o fecho em Abril, sem mudar nenhuma palavra:
+  - Hero da home: "Histórias começam muito antes de a cortina / **se abrir.**"
+  - Apresentação: "O Vilela Vianna Estúdios tem orgulho de / **apresentar seu novo espaço.**"
+  - 404: "A cortina ainda / **não abriu aqui.**"
+- **Rótulos numerados.** Os rótulos de seção ganharam número na frente, sem mudar o texto: "01 / Um novo espaço" e "02 / Patrocínio e parcerias".
+- **Horário em tarja.** O horário aparece como "Seg a sex · 19h" no rodapé e no rótulo do Contato ("Fale conosco · Seg a sex · 19h"). Na grade da Escola, um "19H." grande serve de enfeite.
+- **Fotos de banco.** As fotos do Pexels saíram, e os alts acompanharam as fotos e recortes da marca (catálogo em `src/content/brand.ts`).
+- **Home, cards dos pilares.** Os cards da Escola, da Produtora e dos Planos trocaram a foto por um recorte. O texto não mudou.
+- **Marca-texto.** Três trechos ganharam a tarja amarela, sem mudar nenhuma palavra (`==trecho==` na copy, renderizado por `Rich`):
+  - Produtora: "textos potentes, atuações consistentes e processos criativos cuidadosos"
+  - Escola: "conhecer a si mesmo"
+  - Planos: "não têm renovação automática"
+
+## Parcerias e benefícios (dez/2026)
+
+- **Nova aba "Parcerias"** (`/parcerias`, texto em `src/content/parcerias.ts`). O texto enviado pelo estúdio entrou sem alteração. O que foi acrescentado:
+  - Rótulos de seção: "01 / Nossos parceiros", "02 / Como usar" e "03 / Programa de parcerias".
+  - Notinha em cada card: "Desconto válido para todos os planos e aulas."
+  - Botão de cada card: "Usar meu benefício". Ele abre o WhatsApp com a mensagem "Olá! Sou associado(a)/agenciado(a) da {parceiro} e quero usar meu benefício de {x}% de desconto."
+  - Botões dos blocos: "Agendar com meu benefício" (WhatsApp) e "Fale sobre parcerias" (e-mail com o assunto "Programa de parcerias").
+- **Home:** faixa "Instituições parceiras" com os nomes dos parceiros e o link "Ver benefícios →". Os nomes fazem as vezes de logotipo até chegarem os logos oficiais (campo `logo` em `parcerias.ts`).
+- **Planos:** abaixo dos preços mensais, "Você faz parte de uma das nossas instituições parceiras? Confira seus benefícios exclusivos →".
+- **Nossos Convidados saiu do menu** e virou a seção "Convidados do mês" da Escola, depois da grade. O texto foi mantido. `/convidados` e o endereço antigo `/nossos-convidados` redirecionam para `/escola#convidados`.
+
+## Professores (dez/2026)
+
+- **Vítor Berti** (improviso cômico e atuação para comercial): a bio foi condensada a partir da mini bio enviada, em quatro parágrafos no tom das outras. Ficaram de fora o DRT (nº 31939, SATED/PR), parte das marcas (Cogecom, Enerbrás, Super Pró Atacado), os grupos parceiros (Antropofocus, Vigor Mortis, Dupla Face) e a menção genérica a outras escolas.

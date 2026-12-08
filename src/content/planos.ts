@@ -87,7 +87,7 @@ export const planos = {
   terms: {
     title: "Funcionamento e Contratação",
     body: [
-      "Os planos do Vilela Vianna Estúdios são contratados mensalmente e não têm renovação automática. A cada novo mês, os alunos podem fazer uma nova contratação de acordo com a programação e a disponibilidade de aulas divulgadas pelo Estúdio.",
+      "Os planos do Vilela Vianna Estúdios são contratados mensalmente e ==não têm renovação automática==. A cada novo mês, os alunos podem fazer uma nova contratação de acordo com a programação e a disponibilidade de aulas divulgadas pelo Estúdio.",
       "O Vilela Vianna nasce também da experiência de profissionais que continuam em atividade no mercado artístico. Por isso, nossa agenda acompanha a dinâmica real dessa profissão.",
       "Por conta de compromissos profissionais, como filmagens, espetáculos, viagens e outros projetos artísticos, pode haver períodos em que determinadas aulas ou atividades não serão oferecidas. Nesses casos, a programação é informada com antecedência e não há cobrança referente ao período sem aulas.",
       "Esse formato nos permite manter uma relação transparente com nossos alunos e, ao mesmo tempo, preservar um dos princípios do Estúdio: aprender em contato permanente com a prática e com o mercado profissional.",

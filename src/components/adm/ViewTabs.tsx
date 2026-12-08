@@ -13,7 +13,7 @@ export function ViewTabs({ view, month, current }: { view: AdminView; month: Yea
   };
 
   return (
-    <nav aria-label="Visualização" className="mt-10 flex gap-8 border-b border-line">
+    <nav aria-label="Visualização" className="mt-10 flex gap-6 border-b-2 border-vinho">
       {adminViews.tabs.map((t) => {
         const active = t.value === view;
         return (
@@ -22,8 +22,8 @@ export function ViewTabs({ view, month, current }: { view: AdminView; month: Yea
             href={href(t.value)}
             scroll={false}
             aria-current={active ? "page" : undefined}
-            className={`-mb-px border-b pb-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-500 ${
-              active ? "border-gold text-gold-light" : "border-transparent text-mute hover:text-bone"
+            className={`rotulo -mb-0.5 border-b-4 pb-3 transition-colors duration-150 ${
+              active ? "border-vinho" : "border-transparent text-texto-suave hover:text-texto"
             }`}
           >
             {t.label}

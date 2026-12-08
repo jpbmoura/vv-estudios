@@ -15,8 +15,7 @@ type Props = {
   query?: string;
 };
 
-const linkClass =
-  "group inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold-light transition-colors duration-500 hover:text-bone";
+const linkClass = "rotulo group inline-flex items-center gap-2 py-1";
 
 export function MonthNav({ month, current, basePath, max, min, hash, query }: Props) {
   const prev = shiftMonth(month, -1);
@@ -32,10 +31,10 @@ export function MonthNav({ month, current, basePath, max, min, hash, query }: Pr
   };
 
   return (
-    <nav aria-label="Navegar entre meses" className="flex items-center justify-between gap-4 border-y border-line py-5">
+    <nav aria-label="Navegar entre meses" className="flex items-center justify-between gap-4 border-y-2 border-vinho py-4">
       {hasPrev ? (
         <Link href={href(prev)} scroll={false} className={linkClass}>
-          <span aria-hidden className="transition-transform duration-500 ease-curtain group-hover:-translate-x-1">
+          <span aria-hidden className="transition-transform duration-300 ease-[var(--ease-cola)] group-hover:-translate-x-1">
             ←
           </span>
           <span className="capitalize">{formatMonthName(prev)}</span>
@@ -45,7 +44,7 @@ export function MonthNav({ month, current, basePath, max, min, hash, query }: Pr
       )}
 
       {month !== current && (
-        <Link href={href(current)} scroll={false} className="link-underline pb-1 text-[0.66rem] font-medium uppercase tracking-[0.22em] text-bone/70 hover:text-bone">
+        <Link href={href(current)} scroll={false} className="rotulo bg-amarelo px-2 py-1">
           Mês atual
         </Link>
       )}
@@ -53,7 +52,7 @@ export function MonthNav({ month, current, basePath, max, min, hash, query }: Pr
       {hasNext ? (
         <Link href={href(next)} scroll={false} className={linkClass}>
           <span className="capitalize">{formatMonthName(next)}</span>
-          <span aria-hidden className="transition-transform duration-500 ease-curtain group-hover:translate-x-1">
+          <span aria-hidden className="transition-transform duration-300 ease-[var(--ease-cola)] group-hover:translate-x-1">
             →
           </span>
         </Link>

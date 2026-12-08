@@ -1,72 +1,46 @@
-"use client";
-
-import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, useState } from "react";
 import { home } from "@/content/home";
-import { RevealText } from "../motion/RevealText";
 import { FadeIn } from "../motion/FadeIn";
-import { Eyebrow } from "../ui/Eyebrow";
-import { EASE } from "../motion/ease";
-import { introDelay } from "../layout/Intro";
+import { Bloco } from "../ui/Bloco";
+import { Fita } from "../ui/Fita";
+import { Recorte } from "../ui/Recorte";
+import { Rotulo } from "../ui/Rotulo";
+import { Titulo } from "../ui/Titulo";
 
+/**
+ * Abertura da home, como a capa do brandbook: papel rosa, título em duas vozes e o Davi
+ * fazendo bola de chiclete, colado com fita, sangrando para a seção de baixo.
+ * Tudo em CSS (sem esperar hidratação) e sincronizado com a intro.
+ */
 export function HomeHero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const [delay] = useState(introDelay);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], [1, reduce ? 1 : 0.4]);
-
   return (
-    <section ref={ref} className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
-      <motion.div className="absolute inset-0" style={{ y, opacity: fade }}>
-        <motion.div
-          className="absolute inset-0"
-          initial={{ scale: 1.15 }}
-          animate={{ scale: 1.04 }}
-          transition={reduce ? { duration: 0 } : { duration: 2.6, ease: EASE, delay }}
-        >
-          <Image
-            src="/images/hero.jpg"
-            alt="Alunos sentados em roda num palco de teatro com cortina vermelha, ouvindo o professor"
-            fill
-            priority
-            quality={85}
-            sizes="100vw"
-            className="object-cover object-[50%_60%]"
+    <Bloco cor="rosa" sangra className="flex min-h-[calc(100svh-5rem)] flex-col justify-center pt-12 pb-16 md:pt-16">
+      <div className="container-page relative grid items-center gap-8 md:grid-cols-12">
+        <div className="md:col-span-7 lg:col-span-8">
+          <FadeIn hero y={10}>
+            <Rotulo>{home.hero.eyebrow}</Rotulo>
+          </FadeIn>
+          <Titulo
+            as="h1"
+            immediate
+            delay={0.08}
+            size="xl"
+            sans={home.hero.headline.sans}
+            serif={home.hero.headline.serif}
+            className="mt-6 max-w-[11ch] text-[clamp(3.4rem,1.6rem+6.4vw,7.5rem)]"
           />
-        </motion.div>
-      </motion.div>
-      {/* Escurece embaixo para o texto e no topo para o header */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/5" />
-      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-ink/80 to-transparent" />
+          <FadeIn hero delay={0.55} className="mt-8 max-w-xl text-lead">
+            <p>{home.hero.sub}</p>
+          </FadeIn>
+          <FadeIn hero delay={0.8} className="rotulo mt-12 flex items-center gap-3">
+            Role para conhecer <span aria-hidden className="seta-pula text-base">↓</span>
+          </FadeIn>
+        </div>
 
-      <div className="container-page relative pb-16 pt-40 md:pb-24">
-        <FadeIn hero y={12}>
-          <Eyebrow>{home.hero.eyebrow}</Eyebrow>
-        </FadeIn>
-        <RevealText
-          as="h1"
-          immediate
-          delay={0.1}
-          text={home.hero.headline}
-          className="mt-8 max-w-[17ch] font-display text-[clamp(2.5rem,1.4rem+4.4vw,6rem)] leading-[1.04]"
-        />
-        <FadeIn hero delay={0.55} y={16} className="mt-8 max-w-xl text-lead text-bone/80">
-          <p>{home.hero.sub}</p>
-        </FadeIn>
-        <FadeIn hero delay={0.9} className="mt-14 flex items-center gap-4 text-[0.68rem] uppercase tracking-[0.3em] text-mute">
-          <span className="relative block h-12 w-px overflow-hidden bg-line">
-            <motion.span
-              className="absolute inset-x-0 top-0 h-1/2 bg-gold-light"
-              animate={reduce ? undefined : { y: ["-100%", "200%"] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </span>
-          Role para conhecer
-        </FadeIn>
+        <div className="relative mx-auto w-56 sm:w-64 md:col-span-5 md:-mb-40 md:w-full md:max-w-[22rem] lg:col-span-4">
+          <Recorte nome="david-chiclete" immediate priority delay={0.3} giro={4} sizes="(min-width: 768px) 30vw, 60vw" />
+          <Fita immediate tipo="curta" delay={0.65} giro={-18} className="-top-2 -left-8 w-32 md:w-40" />
+        </div>
       </div>
-    </section>
+    </Bloco>
   );
 }

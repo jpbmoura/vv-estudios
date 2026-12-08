@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FadeIn } from "@/components/motion/FadeIn";
-import { RevealText } from "@/components/motion/RevealText";
+import { Bloco } from "@/components/ui/Bloco";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PageHero } from "@/components/ui/PageHero";
 import { PriceCard } from "@/components/ui/PriceCard";
 import { Paragraphs } from "@/components/ui/Rich";
+import { Recorte } from "@/components/ui/Recorte";
+import { Rotulo } from "@/components/ui/Rotulo";
+import { Serie } from "@/components/ui/Serie";
+import { Titulo } from "@/components/ui/Titulo";
+import { parcerias } from "@/content/parcerias";
 import { planos } from "@/content/planos";
+import { ponto } from "@/lib/texto";
 
 export const metadata: Metadata = {
   title: planos.title,
@@ -14,56 +20,70 @@ export const metadata: Metadata = {
 };
 
 export default function PlanosPage() {
+  // O pacote de 10 aulas é o "série de dez" da marca: vai em destaque
+  const destaque = planos.monthly.findIndex((p) => p.title.includes("10"));
+
   return (
     <>
-      <PageHero eyebrow="Preços de inauguração" title={planos.title}>
+      <PageHero cor="amarelo" rotulo="Preços de inauguração" title={ponto(planos.title)} peca="halter" pecaGiro={-8}>
         <p>{planos.intro}</p>
       </PageHero>
 
-      <section className="container-page pb-24 md:pb-32">
-        <FadeIn hero delay={0.6} className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-6">
-          <h2 className="font-display text-3xl md:text-4xl">Planos mensais</h2>
-          <p className="hidden text-sm text-mute sm:block">Todas as aulas em grupo têm 3 horas</p>
+      <section className="container-page pt-36 pb-24 md:pt-44 md:pb-32">
+        <FadeIn className="mb-10 flex flex-wrap items-end justify-between gap-6 border-b-2 border-vinho pb-6">
+          <h2 className="font-display text-display-s">Planos mensais.</h2>
+          <p className="rotulo">Todas as aulas em grupo têm 3 horas</p>
         </FadeIn>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
           {planos.monthly.map((plan, i) => (
             <FadeIn key={plan.title} delay={i * 0.08} className="h-full">
-              <PriceCard plan={plan} index={i} />
+              <PriceCard plan={plan} index={i} destaque={i === destaque} />
             </FadeIn>
           ))}
         </div>
-      </section>
-
-      <section className="container-page pb-28 md:pb-40">
-        <FadeIn className="mb-10 border-b border-line pb-6">
-          <h2 className="font-display text-3xl md:text-4xl">Mais formas de estar no Estúdio</h2>
+        {/* aviso das parcerias, logo abaixo dos preços */}
+        <FadeIn className="mt-10 md:mt-12">
+          <Link href="/parcerias" className="group inline-block text-lead font-bold">
+            {parcerias.avisoPlanos.pergunta}{" "}
+            <span className="bg-amarelo px-1.5 [box-decoration-break:clone] [-webkit-box-decoration-break:clone] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
+              {parcerias.avisoPlanos.link} →
+            </span>
+          </Link>
         </FadeIn>
-        <div className="grid gap-5 md:grid-cols-3">
-          {planos.more.map((plan, i) => (
-            <FadeIn key={plan.title} delay={i * 0.08} className="h-full">
-              <PriceCard plan={plan} index={i + planos.monthly.length} />
-            </FadeIn>
-          ))}
-        </div>
       </section>
 
-      <section className="border-t border-line bg-ink-2">
-        <div className="container-page grid gap-12 py-28 md:grid-cols-12 md:gap-16 md:py-40">
-          <div className="md:col-span-5">
-            <div className="md:sticky md:top-32">
-              <FadeIn>
-                <Eyebrow>Como funciona</Eyebrow>
-              </FadeIn>
-              <RevealText text={planos.terms.title} className="mt-8 font-display text-title" />
-            </div>
-          </div>
-          <FadeIn delay={0.15} className="md:col-span-6 md:col-start-7">
-            <Paragraphs items={planos.terms.body} className="text-lg leading-relaxed text-bone/80" />
+      <Bloco cor="rosa">
+        <div className="container-page py-24 md:py-32">
+          <Serie className="mb-14 max-w-xl md:mb-20" />
+          <FadeIn className="mb-10 border-b-2 border-vinho pb-6">
+            <h2 className="font-display text-display-s">Mais formas de estar no estúdio.</h2>
           </FadeIn>
+          <div className="grid gap-6 md:grid-cols-3">
+            {planos.more.map((plan, i) => (
+              <FadeIn key={plan.title} delay={i * 0.08} className="h-full">
+                <PriceCard plan={plan} index={i + planos.monthly.length} />
+              </FadeIn>
+            ))}
+          </div>
         </div>
+      </Bloco>
+
+      <section className="container-page grid gap-12 py-24 md:grid-cols-12 md:gap-16 md:py-32">
+        <div className="md:col-span-5">
+          <div className="md:sticky md:top-28">
+            <FadeIn>
+              <Rotulo numero={1}>Como funciona</Rotulo>
+            </FadeIn>
+            <Titulo serif={ponto(planos.terms.title)} className="mt-6" />
+            <Recorte nome="corrida" tipo="adesivo" decorativo descola giro={-6} sizes="180px" className="mt-10 hidden w-40 md:block" />
+          </div>
+        </div>
+        <FadeIn delay={0.15} className="md:col-span-6 md:col-start-7">
+          <Paragraphs items={planos.terms.body} className="text-corpo" />
+        </FadeIn>
       </section>
 
-      <CtaBand eyebrow="Dúvidas?" title="Fale com a gente e encontre o plano certo para você." />
+      <CtaBand cor="lima" eyebrow="Dúvidas?" title="Fale com a gente e encontre o plano certo para você." peca="maos-para-cima" />
     </>
   );
 }

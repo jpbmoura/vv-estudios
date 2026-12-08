@@ -14,18 +14,18 @@ export function DeleteButton({ action }: { action: () => Promise<void> }) {
     return () => clearTimeout(t);
   }, [confirming]);
 
-  const cls = "cursor-pointer pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 disabled:opacity-60";
+  const cls = "cursor-pointer pb-1 rotulo transition-colors duration-300 disabled:opacity-60";
 
   if (!confirming) {
     return (
-      <button type="button" onClick={() => setConfirming(true)} className={`${cls} link-underline text-mute hover:text-red-300`}>
+      <button type="button" onClick={() => setConfirming(true)} className={`${cls} link-sublinhado text-texto-suave hover:text-erro`}>
         Excluir
       </button>
     );
   }
 
   return (
-    <button type="button" disabled={pending} onClick={() => startTransition(() => action())} className={`${cls} text-red-300 hover:text-red-200`}>
+    <button type="button" disabled={pending} onClick={() => startTransition(() => action())} className={`${cls} text-erro hover:text-erro`}>
       {pending ? "Excluindo…" : "Confirmar exclusão"}
     </button>
   );

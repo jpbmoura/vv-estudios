@@ -10,8 +10,8 @@ export default async function NovoEventoPage({ searchParams }: PageProps<"/adm/e
 
   return (
     <>
-      <span className="eyebrow">Novo evento</span>
-      <h1 className="mt-4 mb-12 font-display text-title">Cadastrar evento</h1>
+      <span className="rotulo">Novo evento</span>
+      <h1 className="mt-4 mb-12 font-display text-display-m">Cadastrar evento</h1>
       <EventForm
         id={null}
         backHref={`/adm?mes=${month}`}

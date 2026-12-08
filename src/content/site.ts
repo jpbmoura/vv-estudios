@@ -27,8 +27,8 @@ export const nav = [
   { href: "/escola", label: "A Escola" },
   { href: "/produtora", label: "A Produtora" },
   { href: "/professores", label: "Nossos Professores" },
-  { href: "/convidados", label: "Nossos Convidados" },
   { href: "/planos", label: "Nossos Planos" },
+  { href: "/parcerias", label: "Parcerias" },
   { href: "/agenda", label: "Agenda" },
   { href: "/contato", label: "Contato" },
 ] as const;

@@ -5,7 +5,9 @@ const legacy: Record<string, string> = {
   "/servicos": "/escola",
   "/nosso-trabalho": "/produtora",
   "/nossos-professores": "/professores",
-  "/nossos-convidados": "/convidados",
+  "/nossos-convidados": "/escola#convidados",
+  // Convidados virou uma seção da Escola quando entrou a aba Parcerias
+  "/convidados": "/escola#convidados",
   "/nossos-planos": "/planos",
 };
 

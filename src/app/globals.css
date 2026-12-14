@@ -388,6 +388,35 @@ html:not([data-intro="seen"]) :is(.hero-in, .word-in, .carimbo-in, .cola-in, .fi
   }
 }
 
+/* Fita de parcerias da home: rola sem fim (o conteúdo vem duplicado; -50% emenda) */
+.fita-rolando {
+  animation: fita-rolando 32s linear infinite;
+}
+.fita-rolando:hover {
+  animation-play-state: paused;
+}
+@keyframes fita-rolando {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Selo de desconto: um "pulo" de carimbo de tempos em tempos, para chamar o olho */
+.selo-pulsa {
+  animation: selo-pulsa 3.2s var(--ease-cola) infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes selo-pulsa {
+  0%,
+  82%,
+  100% {
+    transform: scale(1) rotate(var(--selo-giro, -6deg));
+  }
+  88% {
+    transform: scale(1.14) rotate(calc(var(--selo-giro, -6deg) * -1));
+  }
+}
+
 /* Seta do hero: pula em dois quadros, como stop-motion */
 .seta-pula {
   display: inline-block;
@@ -445,7 +474,9 @@ html:not([data-intro="seen"]) :is(.hero-in, .word-in, .carimbo-in, .cola-in, .fi
       .fita-in,
       .etiqueta-in,
       .chiclete-in,
-      .seta-pula
+      .seta-pula,
+      .fita-rolando,
+      .selo-pulsa
     ) {
     animation: none !important;
   }

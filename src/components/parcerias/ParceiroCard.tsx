@@ -12,7 +12,7 @@ import { blocoClasses, type Cor } from "@/content/theme";
 import { COLA } from "../motion/ease";
 import { ParceiroMarca } from "./ParceiroMarca";
 
-const cores: Cor[] = ["amarelo", "lima", "rosa"];
+const cores: Cor[] = ["amarelo", "lima", "rosa", "laranja"];
 
 /** Card de benefício: o desconto é o herói. Cola ao entrar e descola no hover, como os adesivos. */
 export function ParceiroCard({
@@ -42,6 +42,7 @@ export function ParceiroCard({
           </h3>
           <p className="rotulo mt-6">
             Benefício exclusivo para {parceiro.publico}
+            {parceiro.familiares && " e familiares"}
           </p>
           <p className="mt-4">
             <span className="block font-display text-display-xl leading-[0.85]">
@@ -49,7 +50,10 @@ export function ParceiroCard({
             </span>
             <span className="mt-2 block text-lead font-bold">de desconto</span>
           </p>
-          <p className="mt-4 text-legenda">{parcerias.nota}</p>
+          <p className="mt-4 text-legenda">
+            {parcerias.nota}
+            {parceiro.observacao && <> {parceiro.observacao}</>}
+          </p>
           <div className="mt-auto pt-8">
             <Button
               href={whatsappLink(mensagemBeneficio(parceiro))}

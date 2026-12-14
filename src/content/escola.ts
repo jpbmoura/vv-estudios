@@ -47,12 +47,6 @@ export const escola = {
         "O que é melhor do que ser um ator? Ser um ator *“Triple Threat”*. Tenha aulas de canto e de dança (jazz e sapateado) aliadas ao trabalho de interpretação, sempre a serviço do personagem que você criou. Descubra a melhor forma de cantar e interpretar cada música a partir das circunstâncias, emoções e necessidades do personagem dentro do musical.",
       ],
     },
-    {
-      title: "Ator em Movimento",
-      body: [
-        "Você só quer um lugar para apresentar seu monólogo ou sua cena, receber *feedback* e fazer exercícios para melhorar sua performance? Venha para uma de nossas aulas como “Ator em Movimento” e encontre tudo isso.",
-      ],
-    },
   ],
   footnote: "* Aulas oferecidas conforme a demanda.",
   grade: {

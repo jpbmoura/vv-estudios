@@ -11,7 +11,7 @@ export const home = {
   },
   about: {
     eyebrow: "Quem somos",
-    body: "Além de uma produtora teatral dedicada a criar e trazer as melhores peças para o público brasileiro, somos também uma escola: para novos atores e para os profissionais já formados que se perguntam: *“E agora, faço o quê?”*",
+    body: "Além de uma produtora teatral dedicada a criar e trazer grandes espetáculos para o público brasileiro, somos também uma escola. Um espaço de formação, desenvolvimento e descoberta, tanto para quem está começando sua jornada como ator quanto para profissionais já formados que se perguntam: *“E agora, faço o quê?”*",
   },
   instrument: {
     eyebrow: "O instrumento do ator",

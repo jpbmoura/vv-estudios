@@ -25,7 +25,7 @@ export function ParceiroAdesivo({ parceiro, indice }: { parceiro: Parceiro; indi
         style={{ "--descola-giro": `${-giro}deg` } as CSSProperties}
       >
         <span className="flex min-w-0 flex-col items-start gap-3">
-          <ParceiroMarca parceiro={parceiro} indice={indice} tamanho="p" className="max-w-full whitespace-normal" />
+          <ParceiroMarca parceiro={parceiro} indice={indice} tamanho="p" className="max-w-full" />
           <span className="rotulo text-[0.7rem]">Para {parceiro.publico}</span>
         </span>
         <span

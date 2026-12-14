@@ -37,7 +37,7 @@ export function ParceiroMarca({
   return (
     <span
       className={`inline-block border-2 border-vinho bg-creme font-display leading-none text-vinho ${giro} ${
-        tamanho === "p" ? "px-3 py-1.5 text-lg whitespace-nowrap" : "px-4 py-2 text-2xl text-balance md:text-3xl"
+        tamanho === "p" ? "px-3 py-1.5 text-lg text-balance [overflow-wrap:anywhere]" : "px-4 py-2 text-2xl text-balance md:text-3xl"
       } ${className}`}
     >
       {parceiro.nome}

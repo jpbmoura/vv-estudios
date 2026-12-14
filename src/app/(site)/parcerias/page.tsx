@@ -42,7 +42,7 @@ export default function ParceriasPage() {
             </FadeIn>
           </div>
         </div>
-        <ul className="mt-12 grid gap-8 md:mt-16 md:grid-cols-3 md:gap-6 lg:gap-10">
+        <ul className="mt-12 grid gap-8 sm:grid-cols-2 md:mt-16 md:gap-10 lg:gap-x-14 lg:gap-y-12">
           {parcerias.parceiros.map((p, i) => (
             <li key={p.nome}>
               <ParceiroCard parceiro={p} indice={i} />

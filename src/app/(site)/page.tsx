@@ -3,7 +3,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { UpcomingEvents } from "@/components/home/UpcomingEvents";
 import { FadeIn } from "@/components/motion/FadeIn";
 import { FotoColada } from "@/components/motion/FotoColada";
-import { ParceirosFaixa } from "@/components/parcerias/ParceirosFaixa";
+import { ParceirosDestaque } from "@/components/parcerias/ParceirosDestaque";
 import { Bloco } from "@/components/ui/Bloco";
 import { Arrow, Button } from "@/components/ui/Button";
 import { ContactList } from "@/components/ui/ContactList";
@@ -206,7 +206,7 @@ export default function HomePage() {
         </div>
       </Bloco>
 
-      <ParceirosFaixa />
+      <ParceirosDestaque />
 
       {/* Visite */}
       <section className="container-page grid gap-14 py-24 md:grid-cols-12 md:gap-16 md:py-32">
